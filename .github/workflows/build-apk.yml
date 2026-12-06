@@ -35,7 +35,7 @@ jobs:
           cd build
           npm init -y >/dev/null
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7
-          npx cap init "VAO மனு" com.vaosudharshan.manu --web-dir www
+          npx cap init "ஸ்ரீ அசிஸ்டன்ட்" com.vaosudharshan.manu --web-dir www
           npx cap add android
           npx cap sync android
 
@@ -72,7 +72,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: VAO மனு 1.${{ github.run_number }}
+          name: ஸ்ரீ அசிஸ்டன்ட் 1.${{ github.run_number }}
           body: "APK பதிவிறக்கம்: கீழே உள்ள vao-manu.apk"
           files: vao-manu.apk
           make_latest: true

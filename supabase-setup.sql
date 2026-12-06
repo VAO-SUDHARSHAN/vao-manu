@@ -1,5 +1,6 @@
 -- =====================================================
--- VAO மனு மேலாண்மை - Supabase அமைப்பு
+-- ஸ்ரீ அசிஸ்டன்ட் (Work Management) - Supabase அமைப்பு
+-- பழைய பதிப்பை ஏற்கெனவே Run செய்திருந்தாலும், இதை மீண்டும் Run செய்யலாம் (தரவு அழியாது)
 -- Supabase Dashboard -> SQL Editor -> New query -> இதை முழுவதும் paste செய்து Run அழுத்தவும்
 -- =====================================================
 
@@ -71,31 +72,63 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.profiles where id = auth.uid() and role = 'VAO');
 $$;
 
+-- உதவியாளர் தான் பதிவு செய்த மனுவா என்று பார்க்க
+create or replace function public.owns_petition(pid bigint) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.petitions where id = pid and registered_by = auth.uid());
+$$;
+create or replace function public.owns_petition_path(objname text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select case when split_part(objname, '/', 1) ~ '^[0-9]+$'
+              then public.owns_petition(split_part(objname, '/', 1)::bigint) else false end;
+$$;
+
+-- ஒரே ஒரு VAO கணக்கு மட்டும் (முதலில் VAO login செய்ய வேண்டும்)
+create or replace function public.guard_profile_role() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if new.role = 'VAO' and exists (select 1 from public.profiles where role = 'VAO' and id <> new.id) then
+    raise exception 'VAO கணக்கு ஏற்கெனவே உள்ளது. கிராம உதவியாளர் என்பதைத் தேர்வு செய்யவும்';
+  end if;
+  return new;
+end $$;
+drop trigger if exists guard_profile_role on public.profiles;
+create trigger guard_profile_role before insert or update on public.profiles
+  for each row execute function public.guard_profile_role();
+
 drop policy if exists "profiles read" on public.profiles;
 create policy "profiles read" on public.profiles for select to authenticated using (true);
 drop policy if exists "profiles own insert" on public.profiles;
 create policy "profiles own insert" on public.profiles for insert to authenticated with check (id = auth.uid());
 drop policy if exists "profiles own update" on public.profiles;
-create policy "profiles own update" on public.profiles for update to authenticated using (id = auth.uid());
 
+-- மனுக்கள்: VAO எல்லாம் செய்யலாம்; உதவியாளர் பதிவு செய்து, தான் பதிவு செய்ததை மட்டும் பார்க்கலாம்
 drop policy if exists "petitions read" on public.petitions;
-create policy "petitions read" on public.petitions for select to authenticated using (true);
+create policy "petitions read" on public.petitions for select to authenticated
+  using (public.is_vao() or registered_by = auth.uid());
 drop policy if exists "petitions insert" on public.petitions;
-create policy "petitions insert" on public.petitions for insert to authenticated with check (true);
+create policy "petitions insert" on public.petitions for insert to authenticated
+  with check (registered_by = auth.uid() and (public.is_vao() or (status = 'நிலுவை' and completed_at is null)));
 drop policy if exists "petitions update" on public.petitions;
-create policy "petitions update" on public.petitions for update to authenticated using (true);
+create policy "petitions update" on public.petitions for update to authenticated
+  using (public.is_vao()) with check (public.is_vao());
 drop policy if exists "petitions delete vao" on public.petitions;
 create policy "petitions delete vao" on public.petitions for delete to authenticated using (public.is_vao());
 
+-- பணிக் குறிப்புகள்: VAO மட்டும்
 drop policy if exists "notes read" on public.petition_notes;
-create policy "notes read" on public.petition_notes for select to authenticated using (true);
+create policy "notes read" on public.petition_notes for select to authenticated using (public.is_vao());
 drop policy if exists "notes insert" on public.petition_notes;
-create policy "notes insert" on public.petition_notes for insert to authenticated with check (author_id = auth.uid());
+create policy "notes insert" on public.petition_notes for insert to authenticated
+  with check (public.is_vao() and author_id = auth.uid());
 
+-- கோப்புகள்: VAO எல்லாம்; உதவியாளர் தான் பதிவு செய்த மனுவுக்கு மட்டும்
 drop policy if exists "files read" on public.petition_files;
-create policy "files read" on public.petition_files for select to authenticated using (true);
+create policy "files read" on public.petition_files for select to authenticated
+  using (public.is_vao() or public.owns_petition(petition_id));
 drop policy if exists "files insert" on public.petition_files;
-create policy "files insert" on public.petition_files for insert to authenticated with check (true);
+create policy "files insert" on public.petition_files for insert to authenticated
+  with check (public.is_vao() or public.owns_petition(petition_id));
 drop policy if exists "files delete vao" on public.petition_files;
 create policy "files delete vao" on public.petition_files for delete to authenticated using (public.is_vao());
 
@@ -106,10 +139,10 @@ on conflict (id) do nothing;
 
 drop policy if exists "petition files read" on storage.objects;
 create policy "petition files read" on storage.objects for select to authenticated
-  using (bucket_id = 'petition-files');
+  using (bucket_id = 'petition-files' and (public.is_vao() or public.owns_petition_path(name)));
 drop policy if exists "petition files upload" on storage.objects;
 create policy "petition files upload" on storage.objects for insert to authenticated
-  with check (bucket_id = 'petition-files');
+  with check (bucket_id = 'petition-files' and (public.is_vao() or public.owns_petition_path(name)));
 drop policy if exists "petition files delete vao" on storage.objects;
 create policy "petition files delete vao" on storage.objects for delete to authenticated
   using (bucket_id = 'petition-files' and public.is_vao());

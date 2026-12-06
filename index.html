@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0f5c4d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="VAO மனு">
-<title>VAO மனு மேலாண்மை</title>
+<meta name="apple-mobile-web-app-title" content="ஸ்ரீ அசிஸ்டன்ட்">
+<title>ஸ்ரீ அசிஸ்டன்ட் — Work Management</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c4d'/%3E%3Cpath d='M20 14h18l8 8v28H20z' fill='%23fff'/%3E%3Cpath d='M26 32l5 5 9-10' stroke='%230f5c4d' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--p:#0f5c4d;--p2:#e3f1ed;--bg:#f4f5f3;--card:#fff;--t:#1d1d1b;--t2:#5f5e5a;--t3:#8a8984;--bd:#dedcd5;--warn:#9a5b00;--warnbg:#fdf0d8;--red:#a32d2d;--redbg:#fbe7e7;--ok:#2f6b12;--okbg:#e6f2da;--r:10px}
@@ -77,7 +77,9 @@ h2.sec{font-size:15px;margin:0 0 10px;font-weight:600}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:30;max-width:90vw}
 .empty{text-align:center;color:var(--t2);padding:30px 10px}
 .center{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;max-width:440px;margin:0 auto}
-.logo{width:64px;height:64px;border-radius:16px;background:var(--p);color:#fff;display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.logo{width:76px;height:76px;margin:0 auto 10px}.logo svg,.hlogo svg{width:100%;height:100%;display:block}
+.hlogo{width:34px;height:34px;flex:none}
+.brand{text-align:center;margin-bottom:6px}.brand h2{margin:0;font-size:21px}.brand .tag{margin:0;color:var(--t2);font-size:13px;letter-spacing:1px}
 .muted{color:var(--t2);font-size:13px}
 .spin{display:inline-block;width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -100,6 +102,11 @@ var RELS=['த/பெ','க/பெ','தா/பெ','பாதுகாவலர
 var ROLES=['VAO','கிராம உதவியாளர்'];
 var sb=null,user=null,profile=null,petitions=[],filter='pending',typeFilter='',query='',loaded=false;
 var app=document.getElementById('app');
+var SRI_D='M1419 -362Q1482 -362 1529 -336Q1576 -310 1602 -259Q1629 -208 1629 -133Q1629 -46 1600 20Q1571 86 1520 134Q1468 181 1400 215Q1312 259 1204 282Q1096 305 981 313Q866 321 755 321H633Q545 321 468 318Q390 315 328 306Q266 296 221 279Q172 259 144 228Q117 197 117 150Q117 111 138 83Q160 55 207 40Q254 24 330 24Q380 24 436 30Q493 35 532 45L512 147Q491 142 460 138Q428 134 396 132Q365 129 344 129Q299 129 279 136Q259 143 259 158Q259 171 278 181Q297 191 342 198Q388 204 468 208Q547 211 667 211H737Q817 211 902 206Q988 202 1071 190Q1154 178 1228 156Q1301 133 1356 98Q1415 60 1449 4Q1483 -52 1483 -129Q1483 -186 1458 -220Q1432 -255 1385 -255Q1348 -255 1322 -239Q1296 -223 1267 -197L1261 -307Q1293 -330 1330 -346Q1367 -362 1419 -362ZM79 0V-562H228V-107H561V-331Q561 -380 568 -416Q575 -453 589 -479Q603 -505 623 -524Q650 -550 686 -562Q721 -574 755 -574Q796 -574 825 -562Q854 -550 873 -531V-562H1453V-455H1308V0H1159V-455H1011V0H862V-333Q862 -373 856 -403Q849 -433 833 -450Q817 -467 787 -467Q768 -467 753 -460Q738 -453 730 -439Q717 -420 714 -389Q710 -358 710 -303V0ZM1444 -851Q1554 -851 1602 -812Q1649 -772 1649 -710Q1649 -649 1608 -614Q1567 -579 1488 -579Q1403 -579 1365 -614Q1327 -650 1327 -708Q1327 -738 1344 -773Q1362 -808 1392 -834L1475 -807Q1457 -785 1442 -764Q1428 -742 1428 -713Q1428 -697 1434 -686Q1440 -674 1452 -668Q1464 -663 1482 -663Q1508 -663 1519 -676Q1530 -690 1530 -709Q1530 -738 1506 -747Q1483 -756 1448 -756Q1429 -756 1412 -754Q1394 -752 1369 -746Q1326 -734 1299 -701Q1272 -668 1272 -620Q1272 -595 1278 -576Q1283 -556 1292 -536L1174 -516Q1162 -541 1156 -568Q1150 -596 1150 -629Q1150 -668 1166 -708Q1183 -747 1218 -780Q1253 -812 1309 -832Q1365 -851 1444 -851Z';
+function logoSvg(){return '<svg viewBox="0 0 96 96" role="img" aria-label="ஸ்ரீ அசிஸ்டன்ட்"><rect width="96" height="96" rx="22" fill="#0f5c4d"/><circle cx="48" cy="44" r="27" fill="none" stroke="#e8c26a" stroke-width="3"/><path transform="translate(48 44) scale(.0225) translate(-864 265)" fill="#fff" d="'+SRI_D+'"/><text x="48" y="85" text-anchor="middle" font-size="9" fill="#cfe6df" font-family="sans-serif" letter-spacing="1.5">ASSISTANT</text></svg>';}
+function miniLogo(){return '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="none" stroke="#e8c26a" stroke-width="6"/><path transform="translate(48 48) scale(.034) translate(-864 265)" fill="#fff" d="'+SRI_D+'"/></svg>';}
+function brandHtml(sub){return '<div class="brand"><div class="logo">'+logoSvg()+'</div><h2>ஸ்ரீ அசிஸ்டன்ட்</h2><p class="tag">Work Management</p>'+(sub?'<p class="muted" style="margin-top:10px">'+sub+'</p>':'')+'</div>';}
+function isVaoUser(){return !!(profile&&profile.role==='VAO');}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function $(s,r){return (r||document).querySelector(s);}
@@ -111,7 +118,7 @@ function toast(m){var t=document.createElement('div');t.className='toast';t.text
 var DEFAULT_CFG={url:'https://ugmtmbbrkoipnvqedvhi.supabase.co',key:'sb_publishable_ihI6wwW4k6KaUHPJZrhzMw_N7p98yWG'};
 function getCfg(){var c=null;try{c=JSON.parse(localStorage.getItem(CFG_KEY)||'null');}catch(e){}return (c&&c.url&&c.key)?c:DEFAULT_CFG;}
 function setCfg(c){try{localStorage.setItem(CFG_KEY,JSON.stringify(c));}catch(e){}}
-function errMsg(e){var m=(e&&(e.message||e.error_description))||String(e);if(/Invalid login/i.test(m))return 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு';if(/Failed to fetch|NetworkError|network/i.test(m))return 'இணைய இணைப்பு இல்லை. மீண்டும் முயலவும்';return m;}
+function errMsg(e){var m=(e&&(e.message||e.error_description))||String(e);if(/Invalid login/i.test(m))return 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு';if(/Failed to fetch|NetworkError|network/i.test(m))return 'இணைய இணைப்பு இல்லை. மீண்டும் முயலவும்';if(/row-level security|permission denied/i.test(m))return 'இந்தச் செயலுக்கு உங்களுக்கு அனுமதி இல்லை';return m;}
 function state(p){
   if(p.status==='முடிந்தது')return 'done';
   if(!p.due_date)return 'pending';
@@ -126,7 +133,7 @@ function typeLabel(p){return p.petition_type==='மற்றவை'&&p.other_det
 /* ---------- boot ---------- */
 function boot(){
   var c=getCfg();
-  if(!window.supabase||!window.supabase.createClient){app.innerHTML='<div class="center"><div class="logo">!</div><h2>இணைய இணைப்பு தேவை</h2><p class="muted">App-ஐ முதல் முறை திறக்க இணையம் வேண்டும். இணையத்தை இயக்கி மீண்டும் திறக்கவும்.</p><button class="btn pri" onclick="location.reload()">மீண்டும் முயல்</button></div>';return;}
+  if(!window.supabase||!window.supabase.createClient){app.innerHTML='<div class="center">'+brandHtml()+'<h2>இணைய இணைப்பு தேவை</h2><p class="muted">App-ஐ முதல் முறை திறக்க இணையம் வேண்டும். இணையத்தை இயக்கி மீண்டும் திறக்கவும்.</p><button class="btn pri" onclick="location.reload()">மீண்டும் முயல்</button></div>';return;}
   if(!c||!c.url||!c.key){return renderSetup();}
   try{sb=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true}});}catch(e){return renderSetup(errMsg(e));}
   sb.auth.getSession().then(function(r){
@@ -138,7 +145,7 @@ function boot(){
 
 function renderSetup(err){
   var c=getCfg()||{};
-  app.innerHTML='<div class="center"><div class="logo">⚙</div><h2 style="margin:0 0 4px">முதல் முறை அமைப்பு</h2><p class="muted">Supabase → Project Settings → API பக்கத்தில் உள்ள இரண்டு விவரங்களை இங்கு ஒட்டவும். இது ஒரு முறை மட்டுமே.</p>'+
+  app.innerHTML='<div class="center">'+brandHtml()+'<h2 style="margin:0 0 4px">முதல் முறை அமைப்பு</h2><p class="muted">Supabase → Project Settings → API பக்கத்தில் உள்ள இரண்டு விவரங்களை இங்கு ஒட்டவும். இது ஒரு முறை மட்டுமே.</p>'+
   '<label class="l">Project URL</label><input class="f" id="su" placeholder="https://xxxx.supabase.co" value="'+esc(c.url||'')+'" autocapitalize="off" autocomplete="off">'+
   '<label class="l">anon public key</label><textarea class="f" id="sk" placeholder="eyJhbGciOi..." autocapitalize="off" style="min-height:90px;font-size:12px">'+esc(c.key||'')+'</textarea>'+
   '<div class="err" id="se">'+esc(err||'')+'</div><button class="btn pri blk" id="sbtn" style="margin-top:14px">சேமி</button></div>';
@@ -151,7 +158,7 @@ function renderSetup(err){
 }
 
 function renderLogin(err){
-  app.innerHTML='<div class="center"><div class="logo">✓</div><h2 style="margin:0 0 4px">VAO மனு மேலாண்மை</h2><p class="muted">உங்கள் கணக்கில் உள் நுழையவும்</p>'+
+  app.innerHTML='<div class="center">'+brandHtml('உங்கள் கணக்கில் உள் நுழையவும்')+''+
   '<label class="l">மின்னஞ்சல்</label><input class="f" id="le" type="email" autocomplete="username" autocapitalize="off">'+
   '<label class="l">கடவுச்சொல்</label><input class="f" id="lp" type="password" autocomplete="current-password">'+
   '<div class="err" id="lerr">'+esc(err||'')+'</div><button class="btn pri blk" id="lbtn" style="margin-top:14px">உள் நுழை</button>'+
@@ -181,10 +188,14 @@ function afterLogin(){
 }
 
 function renderProfile(){
-  app.innerHTML='<div class="center"><div class="logo">👤</div><h2 style="margin:0 0 4px">உங்கள் விவரம்</h2><p class="muted">முதல் முறை மட்டும். மனுக்களில் "பதிவு செய்தவர்" என இந்தப் பெயர் வரும்.</p>'+
+  sb.from('profiles').select('id').eq('role','VAO').then(function(r){drawProfile(!!(r.data&&r.data.length));}).catch(function(){drawProfile(false);});
+}
+function drawProfile(hasVao){
+  var roles=hasVao?ROLES.filter(function(x){return x!=='VAO';}):ROLES;
+  app.innerHTML='<div class="center">'+brandHtml()+'<h2 style="margin:0 0 4px">உங்கள் விவரம்</h2><p class="muted">முதல் முறை மட்டும். மனுக்களில் "பதிவு செய்தவர்" என இந்தப் பெயர் வரும்.</p>'+
   '<label class="l">பெயர் <span class="req">*</span></label><input class="f" id="pn">'+
-  '<label class="l">பதவி <span class="req">*</span></label><select class="f" id="pr">'+ROLES.map(function(r){return '<option>'+esc(r)+'</option>';}).join('')+'</select>'+
-  '<div class="err" id="perr"></div><button class="btn pri blk" id="pbtn" style="margin-top:14px">தொடர்</button></div>';
+  '<label class="l">பதவி <span class="req">*</span></label><select class="f" id="pr">'+roles.map(function(r){return '<option>'+esc(r)+'</option>';}).join('')+'</select>'+
+  (hasVao?'<p class="muted" style="margin-top:6px">VAO கணக்கு ஏற்கெனவே உள்ளது.</p>':'')+'<div class="err" id="perr"></div><button class="btn pri blk" id="pbtn" style="margin-top:14px">தொடர்</button></div>';
   $('#pbtn').onclick=function(){
     var n=$('#pn').value.trim();if(!n){$('#perr').textContent='பெயரை உள்ளிடவும்';return;}
     var row={id:user.id,full_name:n,role:$('#pr').value};
@@ -204,10 +215,11 @@ function startApp(){
   loadPetitions().then(route).catch(function(e){toast(errMsg(e));route();});
 }
 function route(){
+  if(!user||!profile)return;
   var h=location.hash.replace(/^#/,'');
   window.scrollTo(0,0);
   if(h==='new')return renderForm(null);
-  var m=h.match(/^edit\/(\d+)$/);if(m)return renderForm(+m[1]);
+  var m=h.match(/^edit\/(\d+)$/);if(m)return isVaoUser()?renderForm(+m[1]):renderDetail(+m[1]);
   m=h.match(/^p\/(\d+)$/);if(m)return renderDetail(+m[1]);
   renderHome();
 }
@@ -248,7 +260,7 @@ function itemHtml(p){
 function renderHome(){
   var c=counts();
   var greet=profile?esc(profile.full_name)+' <small>'+esc(profile.role)+'</small>':'';
-  app.innerHTML='<div class="wrap"><header class="top"><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></header>'+
+  app.innerHTML='<div class="wrap"><header class="top"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></header>'+
   '<div class="pad"><div class="stats">'+
   '<button class="stat'+(filter==='pending'?' sel':'')+'" data-f="pending"><span>நிலுவையில்</span><b>'+c.pending+'</b></button>'+
   '<button class="stat s-warn'+(filter==='today'?' sel':'')+'" data-f="today"><span>இன்று முடிக்க</span><b>'+c.today+'</b></button>'+
@@ -276,7 +288,7 @@ function drawList(){
 function openMenu(){
   var old=$('.menu');if(old){old.remove();return;}
   var m=document.createElement('div');m.className='menu';
-  m.innerHTML='<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button><button data-a="cfg">⚙ Supabase அமைப்பு</button><button data-a="out">↩ வெளியேறு</button>';
+  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button>':'')+'<button data-a="cfg">⚙ Supabase அமைப்பு</button><button data-a="out">↩ வெளியேறு</button>';
   $('header.top').appendChild(m);
   var close=function(){m.remove();document.removeEventListener('click',close);};
   setTimeout(function(){document.addEventListener('click',close);},0);
@@ -422,16 +434,16 @@ function renderDetail(id){
   '<dt>பதிவு செய்தவர்</dt><dd>'+(esc(p.registered_by_name)||'-')+'</dd></dl>'+
   (s==='late'?'<div class="latebox">முடிக்க வேண்டிய தேதி கடந்துவிட்டது</div>':'')+
   (s==='done'?'<div class="donebox"><b>பணி முடிந்தது — '+fd(p.completed_at)+'</b>'+(p.completed_by_name?' ('+esc(p.completed_by_name)+')':'')+'<div style="white-space:pre-wrap;color:var(--t);margin-top:4px">'+esc(p.completion_note||'')+'</div></div>':'')+
-  '<div class="acts" style="margin-top:14px"><button class="btn" id="edt">✎ திருத்து</button>'+
+  (isVao?'<div class="acts" style="margin-top:14px"><button class="btn" id="edt">✎ திருத்து</button>'+
   (s==='done'?'<button class="btn" id="reo">↺ மீண்டும் திற</button>':'<button class="btn" id="due">📅 தேதி மாற்று</button>')+'</div>'+
-  (s==='done'?'':'<button class="btn ok blk" id="cmp" style="margin-top:10px">✓ பணி முடிந்தது</button>')+'</div>'+
-  '<div class="card"><h2 class="sec">பணிக் குறிப்புகள்</h2><div id="notes"><span class="spin" style="color:var(--t3)"></span></div>'+
-  (s==='done'?'':'<div style="display:flex;gap:8px;margin-top:8px"><textarea class="f" id="nt" placeholder="இன்று செய்த பணி பற்றிய குறிப்பு…" style="min-height:46px"></textarea><button class="btn pri" id="nadd" style="flex:none">சேர்</button></div><div class="err" id="nerr"></div>')+'</div>'+
+  (s==='done'?'':'<button class="btn ok blk" id="cmp" style="margin-top:10px">✓ பணி முடிந்தது</button>'):'<div class="muted" style="margin-top:12px">இந்த மனுவின் மீது VAO நடவடிக்கை எடுப்பார். நிலையை இங்கே பார்க்கலாம்.</div>')+'</div>'+
+  (isVao?'<div class="card"><h2 class="sec">பணிக் குறிப்புகள்</h2><div id="notes"><span class="spin" style="color:var(--t3)"></span></div>'+
+  (s==='done'?'':'<div style="display:flex;gap:8px;margin-top:8px"><textarea class="f" id="nt" placeholder="இன்று செய்த பணி பற்றிய குறிப்பு…" style="min-height:46px"></textarea><button class="btn pri" id="nadd" style="flex:none">சேர்</button></div><div class="err" id="nerr"></div>')+'</div>':'')+
   '<div class="card"><h2 class="sec">கோப்புகள்</h2><div class="files" id="files"><span class="spin" style="color:var(--t3)"></span></div>'+
   '<label class="drop" style="margin-top:10px" for="up">⬆ கோப்பு / புகைப்படம் பதிவேற்று<input type="file" id="up" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none"></label><div id="upst" class="muted" style="margin-top:6px"></div></div>'+
   '</div></div>';
   $('#bk').onclick=function(){history.length>1?history.back():go('home');};
-  $('#edt').onclick=function(){go('edit/'+p.id);};
+  var edt=$('#edt');if(edt)edt.onclick=function(){go('edit/'+p.id);};
   var due=$('#due');if(due)due.onclick=function(){dueModal(p);};
   var cmp=$('#cmp');if(cmp)cmp.onclick=function(){completeModal(p);};
   var reo=$('#reo');if(reo)reo.onclick=function(){
@@ -459,7 +471,7 @@ function renderDetail(id){
     var inp=this;
     uploadMany(p.id,fs,'ஆவணம்').then(function(){st.textContent='';inp.value='';loadFiles(p.id);});
   };
-  loadNotes(p.id);loadFiles(p.id);
+  if(isVao)loadNotes(p.id);loadFiles(p.id);
 }
 function loadNotes(pid){
   sb.from('petition_notes').select('*').eq('petition_id',pid).order('created_at',{ascending:true}).then(function(r){
