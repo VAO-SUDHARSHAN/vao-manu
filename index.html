@@ -107,6 +107,7 @@ function logoSvg(){return '<svg viewBox="0 0 96 96" role="img" aria-label="ஸ�
 function miniLogo(){return '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="none" stroke="#fff" stroke-width="6"/><path transform="translate(48 48) scale(.034) translate(-864 265)" fill="#fff" d="'+SRI_D+'"/></svg>';}
 function brandHtml(sub){return '<div class="brand"><div class="logo">'+logoSvg()+'</div><h2>ஸ்ரீ அசிஸ்டன்ட்</h2><p class="tag">Work Management</p>'+(sub?'<p class="muted" style="margin-top:10px">'+sub+'</p>':'')+'</div>';}
 function isVaoUser(){return !!(profile&&profile.role==='VAO');}
+var ASSIST_DOMAIN='assistant.example.com';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function $(s,r){return (r||document).querySelector(s);}
@@ -118,7 +119,7 @@ function toast(m){var t=document.createElement('div');t.className='toast';t.text
 var DEFAULT_CFG={url:'https://ugmtmbbrkoipnvqedvhi.supabase.co',key:'sb_publishable_ihI6wwW4k6KaUHPJZrhzMw_N7p98yWG'};
 function getCfg(){var c=null;try{c=JSON.parse(localStorage.getItem(CFG_KEY)||'null');}catch(e){}return (c&&c.url&&c.key)?c:DEFAULT_CFG;}
 function setCfg(c){try{localStorage.setItem(CFG_KEY,JSON.stringify(c));}catch(e){}}
-function errMsg(e){var m=(e&&(e.message||e.error_description))||String(e);if(/Invalid login/i.test(m))return 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு';if(/Failed to fetch|NetworkError|network/i.test(m))return 'இணைய இணைப்பு இல்லை. மீண்டும் முயலவும்';if(/row-level security|permission denied/i.test(m))return 'இந்தச் செயலுக்கு உங்களுக்கு அனுமதி இல்லை';return m;}
+function errMsg(e){var m=(e&&(e.message||e.error_description))||String(e);if(/Invalid login/i.test(m))return 'கைபேசி எண் / மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு';if(/banned/i.test(m))return 'இந்தக் கணக்கு நிறுத்தப்பட்டுள்ளது. VAO-வைத் தொடர்பு கொள்ளவும்';if(/Edge Function|Failed to send/i.test(m))return 'சேவையகத்தை அணுக முடியவில்லை. இணையத்தைச் சரிபார்க்கவும்';if(/Failed to fetch|NetworkError|network/i.test(m))return 'இணைய இணைப்பு இல்லை. மீண்டும் முயலவும்';if(/row-level security|permission denied/i.test(m))return 'இந்தச் செயலுக்கு உங்களுக்கு அனுமதி இல்லை';return m;}
 function state(p){
   if(p.status==='முடிந்தது')return 'done';
   if(!p.due_date)return 'pending';
@@ -159,13 +160,14 @@ function renderSetup(err){
 
 function renderLogin(err){
   app.innerHTML='<div class="center">'+brandHtml('உங்கள் கணக்கில் உள் நுழையவும்')+''+
-  '<label class="l">மின்னஞ்சல்</label><input class="f" id="le" type="email" autocomplete="username" autocapitalize="off">'+
+  '<label class="l">கைபேசி எண் / மின்னஞ்சல்</label><input class="f" id="le" type="text" autocomplete="username" autocapitalize="off" placeholder="10 இலக்க எண் அல்லது மின்னஞ்சல்">'+
   '<label class="l">கடவுச்சொல்</label><input class="f" id="lp" type="password" autocomplete="current-password">'+
   '<div class="err" id="lerr">'+esc(err||'')+'</div><button class="btn pri blk" id="lbtn" style="margin-top:14px">உள் நுழை</button>'+
   '<button class="btn blk" id="lset" style="margin-top:10px;border:0;background:none;color:var(--t2);font-size:13px">Supabase அமைப்பை மாற்று</button></div>';
   var go=function(){
     var e=$('#le').value.trim(),p=$('#lp').value;
-    if(!e||!p){$('#lerr').textContent='மின்னஞ்சல், கடவுச்சொல் இரண்டையும் உள்ளிடவும்';return;}
+    if(!e||!p){$('#lerr').textContent='கைபேசி எண் / மின்னஞ்சல், கடவுச்சொல் இரண்டையும் உள்ளிடவும்';return;}
+    if(/^\d{10}$/.test(e))e=e+'@'+ASSIST_DOMAIN;
     var b=$('#lbtn');b.disabled=true;b.innerHTML='<span class="spin"></span>';
     sb.auth.signInWithPassword({email:e,password:p}).then(function(r){
       if(r.error)throw r.error;user=r.data.user;afterLogin();
@@ -219,6 +221,8 @@ function route(){
   var h=location.hash.replace(/^#/,'');
   window.scrollTo(0,0);
   if(h==='new')return renderForm(null);
+  if(h==='assistants')return isVaoUser()?renderAssistants():renderHome();
+  if(h==='assistant-new')return isVaoUser()?renderAssistantForm():renderHome();
   var m=h.match(/^edit\/(\d+)$/);if(m)return isVaoUser()?renderForm(+m[1]):renderDetail(+m[1]);
   m=h.match(/^p\/(\d+)$/);if(m)return renderDetail(+m[1]);
   renderHome();
@@ -288,12 +292,13 @@ function drawList(){
 function openMenu(){
   var old=$('.menu');if(old){old.remove();return;}
   var m=document.createElement('div');m.className='menu';
-  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button>':'')+'<button data-a="cfg">⚙ Supabase அமைப்பு</button><button data-a="out">↩ வெளியேறு</button>';
+  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button><button data-a="asst">👥 உதவியாளர் கணக்குகள்</button>':'')+'<button data-a="cfg">⚙ Supabase அமைப்பு</button><button data-a="out">↩ வெளியேறு</button>';
   $('header.top').appendChild(m);
   var close=function(){m.remove();document.removeEventListener('click',close);};
   setTimeout(function(){document.addEventListener('click',close);},0);
   m.onclick=function(ev){var a=ev.target.dataset.a;if(!a)return;close();
     if(a==='csv')exportCsv();
+    if(a==='asst')go('assistants');
     if(a==='out'){sb.auth.signOut().then(function(){user=null;profile=null;location.hash='';renderLogin();});}
     if(a==='cfg'){if(confirm('Supabase அமைப்பை மாற்றினால் மீண்டும் login செய்ய வேண்டும். தொடரவா?')){sb.auth.signOut().finally(function(){renderSetup();});}}
   };
@@ -489,6 +494,54 @@ function loadFiles(pid){
       return '<div class="file" data-path="'+esc(f.storage_path)+'"><span>'+ic+'</span><div class="m">'+esc(f.file_name)+'<div class="k">'+esc(f.kind)+' · '+fdt(f.created_at)+' · '+esc(f.uploaded_by_name||'')+'</div></div><span style="color:var(--p)">திற</span></div>';}).join('');
     Array.prototype.forEach.call(el.querySelectorAll('.file'),function(x){x.onclick=function(){openFile(x.dataset.path);};});
   });
+}
+
+/* ---------- assistants (VAO) ---------- */
+function callFn(body){return sb.functions.invoke('manage-assistants',{body:body}).then(function(r){if(r.error)throw r.error;var d=r.data;if(typeof d==='string'){try{d=JSON.parse(d);}catch(e){}}if(!d||!d.ok)throw new Error((d&&d.error)||'பிழை ஏற்பட்டது');return d;});}
+function fmtMob(m){return m?m.slice(0,5)+' '+m.slice(5):'';}
+function renderAssistants(){
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>உதவியாளர் கணக்குகள்</h1></header><div class="pad"><div id="alist"><span class="spin" style="color:var(--t3)"></span></div><button class="btn pri blk" id="anew" style="margin-top:12px">＋ புதிய உதவியாளர்</button><p class="muted" style="margin-top:10px">உதவியாளர் தன் கைபேசி எண், கடவுச்சொல் மூலம் login செய்யலாம். "நிறுத்து" செய்தால் login தடுக்கப்படும்; அவர் பதிவு செய்த மனுக்கள் அப்படியே இருக்கும்.</p></div></div>';
+  $('#bk').onclick=function(){go('home');};
+  $('#anew').onclick=function(){go('assistant-new');};
+  loadAssistants();
+}
+function loadAssistants(){
+  callFn({action:'list'}).then(function(d){
+    var el=$('#alist');if(!el)return;var a=d.items||[];
+    if(!a.length){el.innerHTML='<div class="empty">இன்னும் உதவியாளர் கணக்கு இல்லை</div>';return;}
+    el.innerHTML=a.map(function(x){return '<div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div style="font-weight:600;color:var(--n)">'+esc(x.name)+'</div><div class="muted">'+(x.mobile?'📱 '+esc(fmtMob(x.mobile)):'✉ '+esc(x.email))+'</div></div><span class="pill '+(x.banned?'p-late':'p-done')+'">'+(x.banned?'நிறுத்தப்பட்டது':'செயலில்')+'</span></div>'+
+      '<div class="acts" style="margin-top:10px"><button class="btn" data-r="'+esc(x.id)+'" data-n="'+esc(x.name)+'">🔑 கடவுச்சொல் மாற்று</button>'+(x.banned?'<button class="btn" data-en="'+esc(x.id)+'">✓ மீண்டும் இயக்கு</button>':'<button class="btn dng" data-dis="'+esc(x.id)+'" data-n="'+esc(x.name)+'">⛔ நிறுத்து</button>')+'</div></div>';}).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-r]'),function(b){b.onclick=function(){resetModal(b.dataset.r,b.dataset.n);};});
+    Array.prototype.forEach.call(el.querySelectorAll('[data-dis]'),function(b){b.onclick=function(){if(!confirm(b.dataset.n+' அவர்களின் login நிறுத்தப்படும். தொடரவா?'))return;b.disabled=true;callFn({action:'disable',user_id:b.dataset.dis}).then(function(){toast('கணக்கு நிறுத்தப்பட்டது');loadAssistants();}).catch(function(e){b.disabled=false;toast(errMsg(e));});};});
+    Array.prototype.forEach.call(el.querySelectorAll('[data-en]'),function(b){b.onclick=function(){b.disabled=true;callFn({action:'enable',user_id:b.dataset.en}).then(function(){toast('கணக்கு மீண்டும் இயக்கப்பட்டது');loadAssistants();}).catch(function(e){b.disabled=false;toast(errMsg(e));});};});
+  }).catch(function(e){var el=$('#alist');if(el)el.innerHTML='<div class="err">'+esc(errMsg(e))+'</div>';});
+}
+function renderAssistantForm(){
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>புதிய உதவியாளர்</h1></header><div class="pad"><div class="card">'+
+  '<label class="l">பெயர் <span class="req">*</span></label><input class="f" id="a_name">'+
+  '<label class="l">கைபேசி எண் <span class="req">*</span> (இதுவே login எண்)</label><input class="f" id="a_mob" type="tel" inputmode="numeric" maxlength="10" placeholder="10 இலக்க எண்">'+
+  '<label class="l">கடவுச்சொல் <span class="req">*</span> (குறைந்தது 6 எழுத்து)</label><div style="display:flex;gap:8px"><input class="f" id="a_pw" type="password" autocomplete="new-password"><button class="btn" id="a_show" type="button" style="flex:none">காட்டு</button></div>'+
+  '<div class="err" id="aerr"></div><button class="btn pri blk" id="asave" style="margin-top:16px">கணக்கு உருவாக்கு</button>'+
+  '<p class="muted" style="margin-top:10px">உருவாக்கியதும் கைபேசி எண், கடவுச்சொல் இரண்டையும் உதவியாளரிடம் நேரில் சொல்லவும்.</p></div></div></div>';
+  $('#bk').onclick=function(){history.length>1?history.back():go('assistants');};
+  $('#a_mob').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10);$('#aerr').textContent='';};
+  $('#a_name').oninput=function(){$('#aerr').textContent='';};
+  $('#a_pw').oninput=function(){$('#aerr').textContent='';};
+  $('#a_show').onclick=function(){var i=$('#a_pw');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'காட்டு':'மறை';};
+  $('#asave').onclick=function(){
+    var n=$('#a_name').value.trim(),m=$('#a_mob').value.trim(),pw=$('#a_pw').value,e='';
+    if(!n)e='பெயரை உள்ளிடவும்';else if(!/^\d{10}$/.test(m))e='10 இலக்க கைபேசி எண்ணை உள்ளிடவும்';else if(pw.length<6)e='கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்';
+    if(e){$('#aerr').textContent=e;return;}
+    var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>';
+    callFn({action:'create',name:n,mobile:m,password:pw}).then(function(){toast(n+' கணக்கு உருவாக்கப்பட்டது');location.replace('#assistants');}).catch(function(x){b.disabled=false;b.textContent='கணக்கு உருவாக்கு';$('#aerr').textContent=errMsg(x);});
+  };
+}
+function resetModal(id,name){
+  var m=modal('<h3>கடவுச்சொல் மாற்று</h3><p class="muted">'+esc(name)+'</p><label class="l">புதிய கடவுச்சொல் <span class="req">*</span> (குறைந்தது 6 எழுத்து)</label><input class="f" id="rp" type="text" autocomplete="off"><div class="err" id="re"></div><div class="acts" style="margin-top:14px"><button class="btn" id="rc">ரத்து</button><button class="btn pri" id="rs">சேமி</button></div>');
+  $('#rc',m).onclick=function(){m.remove();};
+  $('#rp',m).oninput=function(){$('#re',m).textContent='';};
+  $('#rs',m).onclick=function(){var pw=$('#rp',m).value;if(pw.length<6){$('#re',m).textContent='கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்';return;}
+    var b=this;b.disabled=true;callFn({action:'reset',user_id:id,password:pw}).then(function(){m.remove();toast('கடவுச்சொல் மாற்றப்பட்டது. புதியதை '+name+' அவர்களிடம் சொல்லவும்');}).catch(function(e){b.disabled=false;$('#re',m).textContent=errMsg(e);});};
 }
 
 /* ---------- modals ---------- */
