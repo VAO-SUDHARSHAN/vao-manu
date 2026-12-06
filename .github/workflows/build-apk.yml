@@ -1,0 +1,78 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'manifest.json'
+      - 'android-res/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Create Capacitor Android project
+        run: |
+          mkdir -p build/www
+          cp index.html manifest.json icon-192.png icon-512.png build/www/
+          cd build
+          npm init -y >/dev/null
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7
+          npx cap init "VAO மனு" com.vaosudharshan.manu --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Icons, permissions and version
+        run: |
+          RES=build/android/app/src/main/res
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp android-res/icon-$d.png $RES/mipmap-$d/ic_launcher.png
+            cp android-res/icon-$d.png $RES/mipmap-$d/ic_launcher_round.png
+            cp android-res/icon-$d.png $RES/mipmap-$d/ic_launcher_foreground.png
+          done
+          rm -rf $RES/mipmap-anydpi-v26
+          MAN=build/android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' $MAN
+          GR=build/android/app/build.gradle
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" $GR
+          sed -i "s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" $GR
+          mkdir -p ~/.android
+          cp android-res/app.keystore ~/.android/debug.keystore
+
+      - name: Build APK
+        working-directory: build/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk $GITHUB_WORKSPACE/vao-manu.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vao-manu-apk
+          path: vao-manu.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: VAO மனு 1.${{ github.run_number }}
+          body: "APK பதிவிறக்கம்: கீழே உள்ள vao-manu.apk"
+          files: vao-manu.apk
+          make_latest: true

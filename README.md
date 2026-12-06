@@ -1,2 +1,7 @@
-# vao-manu
-கிராம நிர்வாக அலுவலர் மனு மேலாண்மை app (VAO petition tracker)
+# VAO மனு மேலாண்மை
+
+கிராம நிர்வாக அலுவலர் மனு மேலாண்மை app.
+
+- Web app: https://vao-sudharshan.github.io/vao-manu/
+- APK: https://github.com/VAO-SUDHARSHAN/vao-manu/releases/latest/download/vao-manu.apk
+- Supabase அமைப்பு: `supabase-setup.sql`, வழிகாட்டி: `setup-guide-tamil.md`
