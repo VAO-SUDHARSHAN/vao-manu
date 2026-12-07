@@ -278,3 +278,33 @@ alter table public.vao_documents add column if not exists folder_id bigint refer
 
 -- பணி வகை 'மற்றவை' விவரம்
 alter table public.calendar_events add column if not exists kind_detail text;
+
+-- ===== v1.7: கிராமவாரி மனு எண் (1/2026/SDR, 1/2026/MYR) =====
+alter table public.petitions add column if not exists petition_vcode text;
+alter table public.petition_counters add column if not exists vcode text not null default '';
+alter table public.petition_counters drop constraint if exists petition_counters_pkey;
+alter table public.petition_counters add primary key (year, vcode);
+drop index if exists public.petitions_year_no;
+
+create or replace function public.village_code(v text) returns text language sql immutable as $$
+  select case when v like '76%' then 'SDR' when v like '75%' then 'MYR' else 'GEN' end $$;
+
+create or replace function public.assign_petition_no() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare y int; n int; c text;
+begin
+  if tg_op = 'UPDATE' then
+    new.petition_no := old.petition_no; new.petition_year := old.petition_year; new.petition_vcode := old.petition_vcode; return new;
+  end if;
+  y := extract(year from coalesce(new.received_date, current_date))::int;
+  c := public.village_code(new.village);
+  insert into public.petition_counters as pc (year, vcode, last_no) values (y, c, 1)
+    on conflict (year, vcode) do update set last_no = pc.last_no + 1
+    returning last_no into n;
+  new.petition_year := y; new.petition_no := n; new.petition_vcode := c;
+  return new;
+end $$;
+drop trigger if exists trg_petition_no on public.petitions;
+create trigger trg_petition_no before insert or update of petition_no, petition_year, petition_vcode on public.petitions
+  for each row execute function public.assign_petition_no();
+create unique index if not exists petitions_year_vcode_no on public.petitions (petition_year, petition_vcode, petition_no);
