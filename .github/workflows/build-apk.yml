@@ -34,8 +34,8 @@ jobs:
           cp index.html manifest.json icon-192.png icon-512.png build/www/
           cd build
           npm init -y >/dev/null
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7
-          npx cap init "ஸ்ரீ அசிஸ்டன்ட்" com.vaosudharshan.manu --web-dir www
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7 @capacitor/local-notifications@7
+          npx cap init "Smart VAO" com.vaosudharshan.manu --web-dir www
           npx cap add android
           npx cap sync android
 
@@ -48,8 +48,10 @@ jobs:
             cp android-res/icon-$d.png $RES/mipmap-$d/ic_launcher_foreground.png
           done
           rm -rf $RES/mipmap-anydpi-v26
+          sed -i 's|<item name="windowNoTitle">true</item>|<item name="windowNoTitle">true</item><item name="android:windowOptOutEdgeToEdgeEnforcement">true</item><item name="android:statusBarColor">#0f6b2b</item>|' $RES/values/styles.xml
+          grep -q windowOptOutEdgeToEdgeEnforcement $RES/values/styles.xml
           MAN=build/android/app/src/main/AndroidManifest.xml
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' $MAN
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>#' $MAN
           GR=build/android/app/build.gradle
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" $GR
           sed -i "s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" $GR
@@ -72,7 +74,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: ஸ்ரீ அசிஸ்டன்ட் 1.${{ github.run_number }}
+          name: Smart VAO 1.${{ github.run_number }}
           body: "APK பதிவிறக்கம்: கீழே உள்ள vao-manu.apk"
           files: vao-manu.apk
           make_latest: true

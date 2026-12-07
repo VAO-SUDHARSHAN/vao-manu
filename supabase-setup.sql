@@ -146,3 +146,71 @@ create policy "petition files upload" on storage.objects for insert to authentic
 drop policy if exists "petition files delete vao" on storage.objects;
 create policy "petition files delete vao" on storage.objects for delete to authenticated
   using (bucket_id = 'petition-files' and public.is_vao());
+
+-- ===== புதுப்பிப்பு 5: கிராமம், மனு கொடுத்த இடம், நாள்காட்டி, என் கோப்புகள் =====
+alter table public.petitions add column if not exists village text;
+alter table public.petitions add column if not exists source text;
+alter table public.petitions add column if not exists source_detail text;
+alter table public.petitions add column if not exists submitted_date date;
+
+-- நாள்காட்டி: ஒவ்வொருவரும் தம் பணிகளை; VAO எல்லோருடையதையும் பார்க்கலாம்
+create table if not exists public.calendar_events (
+  id bigserial primary key,
+  owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  owner_name text,
+  kind text not null default 'பணி',
+  title text not null,
+  event_date date not null,
+  event_time time,
+  person_name text,
+  person_phone text,
+  petition_id bigint references public.petitions(id) on delete set null,
+  remind_minutes int,
+  note text,
+  done boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists events_date_idx on public.calendar_events(event_date);
+alter table public.calendar_events enable row level security;
+drop policy if exists "events read" on public.calendar_events;
+create policy "events read" on public.calendar_events for select to authenticated
+  using (owner_id = auth.uid() or public.is_vao());
+drop policy if exists "events insert" on public.calendar_events;
+create policy "events insert" on public.calendar_events for insert to authenticated
+  with check (owner_id = auth.uid());
+drop policy if exists "events update" on public.calendar_events;
+create policy "events update" on public.calendar_events for update to authenticated
+  using (owner_id = auth.uid() or public.is_vao()) with check (owner_id = auth.uid() or public.is_vao());
+drop policy if exists "events delete" on public.calendar_events;
+create policy "events delete" on public.calendar_events for delete to authenticated
+  using (owner_id = auth.uid() or public.is_vao());
+
+-- என் கோப்புகள்: VAO மட்டும்
+create table if not exists public.vao_documents (
+  id bigserial primary key,
+  storage_path text not null,
+  file_name text not null,
+  title text,
+  category text not null default 'மற்றவை',
+  note text,
+  size_bytes bigint,
+  uploaded_by uuid default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now()
+);
+alter table public.vao_documents enable row level security;
+drop policy if exists "docs vao all" on public.vao_documents;
+create policy "docs vao all" on public.vao_documents for all to authenticated
+  using (public.is_vao()) with check (public.is_vao());
+
+insert into storage.buckets (id, name, public)
+values ('vao-docs', 'vao-docs', false)
+on conflict (id) do nothing;
+drop policy if exists "vao docs read" on storage.objects;
+create policy "vao docs read" on storage.objects for select to authenticated
+  using (bucket_id = 'vao-docs' and public.is_vao());
+drop policy if exists "vao docs upload" on storage.objects;
+create policy "vao docs upload" on storage.objects for insert to authenticated
+  with check (bucket_id = 'vao-docs' and public.is_vao());
+drop policy if exists "vao docs delete" on storage.objects;
+create policy "vao docs delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'vao-docs' and public.is_vao());

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2600c">
+<meta name="theme-color" content="#1f8f3a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ஸ்ரீ அசிஸ்டன்ட்">
-<title>ஸ்ரீ அசிஸ்டன்ட் — Work Management</title>
+<meta name="apple-mobile-web-app-title" content="Smart VAO">
+<title>Smart VAO — Work Management</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--p:#f2600c;--p2:#ffe4d1;--n:#0b2d6b;--bg:#f4f5f3;--card:#fff;--t:#1d1d1b;--t2:#5f5e5a;--t3:#8a8984;--bd:#dedcd5;--warn:#8a5a00;--warnbg:#fff6d6;--red:#a32d2d;--redbg:#fbe7e7;--ok:#2f6b12;--okbg:#e6f2da;--r:10px}
+:root{--p:#1f8f3a;--p2:#d6efd9;--n:#0b2d6b;--bg:#f4f5f3;--card:#fff;--t:#1d1d1b;--t2:#5f5e5a;--t3:#8a8984;--bd:#dedcd5;--warn:#8a5a00;--warnbg:#fff6d6;--red:#a32d2d;--redbg:#fbe7e7;--ok:#2f6b12;--okbg:#e6f2da;--r:10px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--t);font-family:"Noto Sans Tamil","Latha",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px}
-header.top{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#ff8a1f,#f04e0a);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#3fb34f,#0f6b2b);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
 header.top h1{font-size:17px;font-weight:600;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top small{display:block;font-size:12px;opacity:.85;font-weight:400}
 .ib{background:none;border:0;color:inherit;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:none}
@@ -26,7 +26,7 @@ header.top small{display:block;font-size:12px;opacity:.85;font-weight:400}
 .pad{padding:14px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.stat{border:0;border-radius:var(--r);padding:10px 12px;text-align:left;cursor:pointer;background:#fff0e3;color:#9a3412;outline:2px solid transparent}
+.stat{border:0;border-radius:var(--r);padding:10px 12px;text-align:left;cursor:pointer;background:#e6f4e8;color:#0f6b2b;outline:2px solid transparent}
 .stat b{display:block;font-size:24px;font-weight:600;line-height:1.2}
 .stat span{font-size:13px}
 .stat.sel{outline-color:var(--n)}
@@ -88,6 +88,38 @@ h2.sec{font-size:15px;margin:0 0 10px;font-weight:600}
 .menu button:active{background:var(--bg)}
 .donebox{background:var(--okbg);border-radius:var(--r);padding:10px 12px;color:var(--ok);font-size:14px;margin-top:12px}
 .latebox{background:var(--redbg);border-radius:var(--r);padding:8px 12px;color:var(--red);font-size:13px;margin-top:10px}
+header.top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+header.top.hometop{display:block}.hrow{display:flex;align-items:center;gap:10px}
+.clockrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
+.clk{font-size:30px;font-weight:600;letter-spacing:1px;line-height:1.1}.clk small{font-size:13px;font-weight:400;margin-left:4px}
+.cdate{font-size:13px;text-align:right;line-height:1.35}
+.calcard{padding:10px}
+.calhd{display:flex;align-items:center;justify-content:space-between;color:var(--n);font-size:15px;margin-bottom:4px}
+.ib2{background:none;border:0;font-size:22px;width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--n);flex:none}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cw{font-size:11px;color:var(--t3);padding:4px 0}
+.cd{background:none;border:0;border-radius:9px;padding:6px 0 10px;font-size:14px;position:relative;cursor:pointer;color:var(--t)}
+.cd.co{color:#c4c2bb}.cd.ct{background:var(--n);color:#fff;font-weight:600}.cd.cs{outline:2px solid var(--p)}
+.cd i{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:2px}
+.cd em,.callg em{display:inline-block;width:5px;height:5px;border-radius:50%}
+.de{background:var(--p)}.dd{background:var(--red)}.cd.ct .de{background:#9fe0aa}
+.callg{display:flex;gap:12px;font-size:11px;color:var(--t2);margin:4px 2px 2px}
+.agh{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;color:var(--n)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:18px}
+.ev{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-top:6px;cursor:pointer}
+.evt{min-width:58px;font-size:13px;font-weight:600;color:var(--n)}.evt small{display:block;font-size:10px;font-weight:400;color:var(--t2)}
+.evm{flex:1;min-width:0}.evn{font-size:14px;font-weight:500}.evs{font-size:12px;color:var(--t2)}
+.evk{font-size:11px;border-radius:8px;padding:2px 7px;white-space:nowrap;flex:none}
+.k0{background:#e3eefc;color:#0b3a8c}.k1{background:#e6f4e8;color:#0f6b2b}.k2{background:#f1e8fb;color:#5b2a91}.k3{background:#fff3cc;color:#7a5a00}.kd{background:var(--redbg);color:var(--red)}
+.evdone{opacity:.6}.evdone .evn{text-decoration:line-through}.evdone .evk{background:var(--okbg);color:var(--ok)}
+.evdue{border-color:#efc9c9}
+.doctile{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:12px;cursor:pointer;font-size:24px;text-align:left}
+.doctile b{display:block;font-size:15px;color:var(--n)}.doctile small{display:block;font-size:12px;color:var(--t2)}.doctile .arrow{margin-left:auto;color:var(--t3)}
+.dbanner{background:#e6f4e8;color:#0f6b2b;border-radius:10px;padding:8px 12px;font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segb{min-height:46px;border:1px solid var(--bd);border-radius:var(--r);background:#fff;cursor:pointer;font-size:14px}
+.segb.on{border:2px solid var(--p);background:#eef8ef;color:#0f6b2b;font-weight:600}
+.chips2{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -97,15 +129,25 @@ h2.sec{font-size:15px;margin:0 0 10px;font-weight:600}
 'use strict';
 var CFG_KEY='vao_mmanu_cfg_v1';
 var BUCKET='petition-files';
-var TYPES=['பட்டா மாறுதல் (நத்தம் - முழு புலம்)','பட்டா மாறுதல் (Rural - முழு புலம்)','பட்டா மாறுதல் (நத்தம் - உட்பிரிவு)','பட்டா மாறுதல் (Rural - உட்பிரிவு)','நில அளவை (நத்தம்)','நில அளவை (Rural)','பட்டா திருத்தம்','இலவச பட்டா','மற்றவை'];
+var TYPES=['பட்டா மாறுதல் (நத்தம் - முழு புலம்)','பட்டா மாறுதல் (Rural - முழு புலம்)','பட்டா மாறுதல் (நத்தம் - உட்பிரிவு)','பட்டா மாறுதல் (Rural - உட்பிரிவு)','நில அளவை (நத்தம்)','நில அளவை (Rural)','பட்டா திருத்தம்','இலவச பட்டா','ஆக்கிரமிப்பு','புகார்','தடை மனு','விசாரணை','மற்றவை'];
+var VILLAGES=['76. சதுரங்கப்பட்டினம்','75. மெய்யூர்'];
+var SOURCES=['நேரடியாக','வட்டாட்சியர் அலுவலகம்','கோட்டாட்சியர் அலுவலகம்','மாவட்ட ஆட்சியர் அலுவலகம்','மக்கள் குறைதீர் நாள் (GDP)','CM cell','மற்ற துறை','முகாம்','மற்றவை'];
+var SRC_DETAIL=['மற்ற துறை','முகாம்','மற்றவை'];
+var EV_KINDS=['சந்திப்பு','பணி','கூட்டம்','கள ஆய்வு'];
+var REMINDS=[[null,'வேண்டாம்'],[15,'15 நிமி'],[30,'30 நிமி'],[60,'1 மணி'],[1440,'முந்தைய நாள்']];
+var DOC_CATS=['அரசாணை / சுற்றறிக்கை','படிவங்கள்','பதிவேடுகள்','கிராமக் கணக்கு','மற்றவை'];
+var DOC_BUCKET='vao-docs';
+var TDAYS=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+var TMON=['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+var events=[],calMonth=null,calSel=null,docs=[],docCat='';
 var RELS=['த/பெ','க/பெ','தா/பெ','பாதுகாவலர்'];
 var ROLES=['VAO','கிராம உதவியாளர்'];
 var sb=null,user=null,profile=null,petitions=[],filter='pending',typeFilter='',query='',loaded=false;
 var app=document.getElementById('app');
-var SRI_D='M1419 -362Q1482 -362 1529 -336Q1576 -310 1602 -259Q1629 -208 1629 -133Q1629 -46 1600 20Q1571 86 1520 134Q1468 181 1400 215Q1312 259 1204 282Q1096 305 981 313Q866 321 755 321H633Q545 321 468 318Q390 315 328 306Q266 296 221 279Q172 259 144 228Q117 197 117 150Q117 111 138 83Q160 55 207 40Q254 24 330 24Q380 24 436 30Q493 35 532 45L512 147Q491 142 460 138Q428 134 396 132Q365 129 344 129Q299 129 279 136Q259 143 259 158Q259 171 278 181Q297 191 342 198Q388 204 468 208Q547 211 667 211H737Q817 211 902 206Q988 202 1071 190Q1154 178 1228 156Q1301 133 1356 98Q1415 60 1449 4Q1483 -52 1483 -129Q1483 -186 1458 -220Q1432 -255 1385 -255Q1348 -255 1322 -239Q1296 -223 1267 -197L1261 -307Q1293 -330 1330 -346Q1367 -362 1419 -362ZM79 0V-562H228V-107H561V-331Q561 -380 568 -416Q575 -453 589 -479Q603 -505 623 -524Q650 -550 686 -562Q721 -574 755 -574Q796 -574 825 -562Q854 -550 873 -531V-562H1453V-455H1308V0H1159V-455H1011V0H862V-333Q862 -373 856 -403Q849 -433 833 -450Q817 -467 787 -467Q768 -467 753 -460Q738 -453 730 -439Q717 -420 714 -389Q710 -358 710 -303V0ZM1444 -851Q1554 -851 1602 -812Q1649 -772 1649 -710Q1649 -649 1608 -614Q1567 -579 1488 -579Q1403 -579 1365 -614Q1327 -650 1327 -708Q1327 -738 1344 -773Q1362 -808 1392 -834L1475 -807Q1457 -785 1442 -764Q1428 -742 1428 -713Q1428 -697 1434 -686Q1440 -674 1452 -668Q1464 -663 1482 -663Q1508 -663 1519 -676Q1530 -690 1530 -709Q1530 -738 1506 -747Q1483 -756 1448 -756Q1429 -756 1412 -754Q1394 -752 1369 -746Q1326 -734 1299 -701Q1272 -668 1272 -620Q1272 -595 1278 -576Q1283 -556 1292 -536L1174 -516Q1162 -541 1156 -568Q1150 -596 1150 -629Q1150 -668 1166 -708Q1183 -747 1218 -780Q1253 -812 1309 -832Q1365 -851 1444 -851Z';
-function logoSvg(){return '<svg viewBox="0 0 96 96" role="img" aria-label="ஸ்ரீ அசிஸ்டன்ட்"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset="1" stop-color="#f04e0a"/></linearGradient></defs><rect width="96" height="96" rx="22" fill="url(#sg)"/><circle cx="48" cy="44" r="27" fill="none" stroke="#fff" stroke-width="3.5"/><path transform="translate(48 44) scale(.0225) translate(-864 265)" fill="#fff" d="'+SRI_D+'"/><text x="48" y="85" text-anchor="middle" font-size="9" fill="#ffe6d2" font-family="sans-serif" letter-spacing="1.5">ASSISTANT</text></svg>';}
-function miniLogo(){return '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="none" stroke="#fff" stroke-width="6"/><path transform="translate(48 48) scale(.034) translate(-864 265)" fill="#fff" d="'+SRI_D+'"/></svg>';}
-function brandHtml(sub){return '<div class="brand"><div class="logo">'+logoSvg()+'</div><h2>ஸ்ரீ அசிஸ்டன்ட்</h2><p class="tag">Work Management</p>'+(sub?'<p class="muted" style="margin-top:10px">'+sub+'</p>':'')+'</div>';}
+var LG='<defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb34f"/><stop offset=".55" stop-color="#1f8f3a"/><stop offset="1" stop-color="#0f6b2b"/></linearGradient></defs>';
+function logoSvg(){return '<svg viewBox="0 0 96 96" role="img" aria-label="Smart VAO">'+LG+'<rect width="96" height="96" rx="22" fill="url(#lgg)"/><path d="M0 22a22 22 0 0 1 22-22h52a22 22 0 0 1 22 22v18H0z" fill="#fff" fill-opacity=".12"/><circle cx="48" cy="40" r="25" fill="none" stroke="#fff" stroke-width="3.5"/><text x="48" y="54" text-anchor="middle" font-size="38" font-weight="900" fill="#fff" font-family="Arial Black,Roboto,sans-serif">S</text><text x="48" y="83" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff" font-family="Arial Black,Roboto,sans-serif" letter-spacing="1">SMART VAO</text></svg>';}
+function miniLogo(){return '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42" fill="none" stroke="#fff" stroke-width="6"/><text x="48" y="66" text-anchor="middle" font-size="52" font-weight="900" fill="#fff" font-family="Arial Black,Roboto,sans-serif">S</text></svg>';}
+function brandHtml(sub){return '<div class="brand"><div class="logo">'+logoSvg()+'</div><h2><span style="color:var(--n)">Smart</span> <span style="color:var(--p)">VAO</span></h2><p class="tag">WORK MANAGEMENT</p>'+(sub?'<p class="muted" style="margin-top:10px">'+sub+'</p>':'')+'</div>';}
 function isVaoUser(){return !!(profile&&profile.role==='VAO');}
 var ASSIST_DOMAIN='assistant.example.com';
 
@@ -218,11 +260,15 @@ function startApp(){
 }
 function route(){
   if(!user||!profile)return;
-  var h=location.hash.replace(/^#/,'');
+  var h=location.hash.replace(/^#/,''),q={},qi=h.indexOf('?');
+  if(qi>=0){h.slice(qi+1).split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=decodeURIComponent(a[1]||'');});h=h.slice(0,qi);}
   window.scrollTo(0,0);
   if(h==='new')return renderForm(null);
   if(h==='assistants')return isVaoUser()?renderAssistants():renderHome();
   if(h==='assistant-new')return isVaoUser()?renderAssistantForm():renderHome();
+  if(h==='event-new')return renderEventForm(null,q);
+  if(h==='docs')return isVaoUser()?renderDocs():renderHome();
+  var em=h.match(/^event-edit\/(\d+)$/);if(em)return renderEventForm(+em[1],q);
   var m=h.match(/^edit\/(\d+)$/);if(m)return isVaoUser()?renderForm(+m[1]):renderDetail(+m[1]);
   m=h.match(/^p\/(\d+)$/);if(m)return renderDetail(+m[1]);
   renderHome();
@@ -241,7 +287,7 @@ function matches(p){
   if(typeFilter&&p.petition_type!==typeFilter)return false;
   if(query){
     var q=query.toLowerCase();
-    var hay=[p.id,'#'+p.id,p.petitioner_name,p.relative_name,p.phone,p.survey_no,p.patta_no,p.address,p.other_detail].join(' ').toLowerCase();
+    var hay=[p.id,'#'+p.id,p.petitioner_name,p.relative_name,p.phone,p.survey_no,p.patta_no,p.address,p.other_detail,p.village,p.source,p.source_detail].join(' ').toLowerCase();
     if(hay.indexOf(q)<0)return false;
   }
   return true;
@@ -257,15 +303,15 @@ function sortList(a){
 }
 function itemHtml(p){
   var s=state(p),pl=PILL[s];
-  var sub=s==='done'?'முடிந்தது '+fd(p.completed_at):'முடிவு '+fd(p.due_date);
+  var sub=s==='done'?'முடிந்தது '+fd(p.completed_at):(p.due_date?'முடிவு '+fd(p.due_date):'வந்தது '+fd(p.received_date));
   return '<div class="item" data-id="'+p.id+'"><div class="m"><div class="n">#'+p.id+' '+esc(p.petitioner_name)+(p.relative_name?' <span style="font-weight:400;color:var(--t2);font-size:13px">'+esc(p.relation||'')+' '+esc(p.relative_name)+'</span>':'')+'</div>'+
-  '<div class="s">'+esc(typeLabel(p))+'</div><div class="s">'+(p.survey_no?'ச.எண் '+esc(p.survey_no)+' · ':'')+sub+'</div></div><span class="pill '+pl[0]+'">'+pl[1]+'</span></div>';
+  '<div class="s">'+(p.village?esc(p.village.replace(/^\d+\.\s*/,''))+' · ':'')+esc(typeLabel(p))+'</div><div class="s">'+(p.survey_no?'ச.எண் '+esc(p.survey_no)+' · ':'')+sub+'</div></div><span class="pill '+pl[0]+'">'+pl[1]+'</span></div>';
 }
 function renderHome(){
   var c=counts();
   var greet=profile?esc(profile.full_name)+' <small>'+esc(profile.role)+'</small>':'';
-  app.innerHTML='<div class="wrap"><header class="top"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></header>'+
-  '<div class="pad"><div class="stats">'+
+  app.innerHTML='<div class="wrap"><header class="top hometop"><div class="hrow"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></div><div class="clockrow"><span class="clk" id="clk"></span><span class="cdate" id="cdate"></span></div></header>'+
+  '<div class="pad"><div class="card calcard" id="cal"></div>'+(isVaoUser()?'<button class="doctile" id="docs">🗂<span><b>என் கோப்புகள்</b><small id="doccount">கோப்புச் சேமிப்பு இடம்</small></span><span class="arrow">›</span></button>':'')+'<div class="stats">'+
   '<button class="stat'+(filter==='pending'?' sel':'')+'" data-f="pending"><span>நிலுவையில்</span><b>'+c.pending+'</b></button>'+
   '<button class="stat s-warn'+(filter==='today'?' sel':'')+'" data-f="today"><span>இன்று முடிக்க</span><b>'+c.today+'</b></button>'+
   '<button class="stat s-red'+(filter==='late'?' sel':'')+'" data-f="late"><span>தாமதம்</span><b>'+c.late+'</b></button>'+
@@ -274,7 +320,8 @@ function renderHome(){
   '<div class="chips"><button class="chip'+(filter==='all'?' sel':'')+'" data-f="all">அனைத்தும் ('+c.all+')</button>'+
   '<select class="chip" id="tf" style="padding-right:8px"><option value="">எல்லா வகையும்</option>'+TYPES.map(function(t){return '<option'+(t===typeFilter?' selected':'')+'>'+esc(t)+'</option>';}).join('')+'</select></div>'+
   '<div id="list"></div></div><button class="fab" id="fab">＋ புதிய மனு</button></div>';
-  drawList();
+  drawList();drawCal();startClock();loadEvents();
+  var dtl=$('#docs');if(dtl){dtl.onclick=function(){go('docs');};sb.from('vao_documents').select('id').then(function(r){var c=$('#doccount');if(c&&r.data)c.textContent=r.data.length+' கோப்புகள்';});}
   Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){filter=(filter===b.dataset.f&&filter!=='all')?'all':b.dataset.f;renderHome();};});
   $('#q').oninput=function(){query=this.value.trim();drawList();};
   $('#tf').onchange=function(){typeFilter=this.value;drawList();};
@@ -304,7 +351,7 @@ function openMenu(){
   };
 }
 function exportCsv(){
-  var cols=[['id','மனு எண்'],['petitioner_name','மனுதாரர்'],['relation','உறவு'],['relative_name','உறவினர்'],['address','முகவரி'],['phone','தொலைபேசி'],['survey_no','சர்வே எண்'],['patta_no','பட்டா எண்'],['petition_type','மனுவின் தன்மை'],['other_detail','மற்றவை விவரம்'],['received_date','பெற்ற தேதி'],['due_date','முடிக்க வேண்டிய தேதி'],['status','நிலை'],['registered_by_name','பதிவு செய்தவர்'],['completed_at','முடித்த தேதி'],['completion_note','முடிவு விவரம்']];
+  var cols=[['id','மனு எண்'],['petitioner_name','மனுதாரர்'],['relation','உறவு'],['relative_name','உறவினர்'],['address','முகவரி'],['phone','தொலைபேசி'],['survey_no','சர்வே எண்'],['patta_no','பட்டா எண்'],['petition_type','மனுவின் தன்மை'],['other_detail','மற்றவை விவரம்'],['village','கிராமம்'],['source','மனு கொடுத்த இடம்'],['source_detail','இட விவரம்'],['submitted_date','மனு அளித்த தேதி'],['received_date','நம்மிடம் வந்த தேதி'],['due_date','முடிக்க வேண்டிய தேதி'],['status','நிலை'],['registered_by_name','பதிவு செய்தவர்'],['completed_at','முடித்த தேதி'],['completion_note','முடிவு விவரம்']];
   var q=function(v){v=v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"';};
   var rows=[cols.map(function(c){return q(c[1]);}).join(',')];
   sortList(petitions.slice()).forEach(function(p){rows.push(cols.map(function(c){var v=p[c[0]];if(/date|completed_at/.test(c[0]))v=v?fd(v):'';return q(v);}).join(','));});
@@ -324,9 +371,10 @@ function exportCsv(){
 function renderForm(id){
   var p=id?findP(id):null;
   if(id&&!p){toast('மனு கிடைக்கவில்லை');return go('home');}
-  var v=p||{received_date:todayStr(),due_date:addDays(todayStr(),7),relation:'த/பெ',petition_type:''};
+  var v=p||{received_date:todayStr(),due_date:'',relation:'த/பெ',petition_type:'',village:'',source:''};
   var opt=function(list,sel){return list.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+esc(x)+'</option>';}).join('');};
   app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>'+(p?'மனு #'+p.id+' திருத்து':'புதிய மனு பதிவு')+'</h1></header><div class="pad"><div class="card">'+
+  '<div class="dbanner">மாவட்டம்: <b>செங்கல்பட்டு</b> &nbsp;·&nbsp; வட்டம்: <b>திருக்கழுக்குன்றம்</b></div><label class="l">கிராமம் <span class="req">*</span></label><div class="seg" id="f_vil">'+VILLAGES.map(function(x){return '<button type="button" class="segb'+(x===v.village?' on':'')+'" data-v="'+esc(x)+'">'+esc(x)+'</button>';}).join('')+'</div>'+
   '<label class="l">மனுதாரர் பெயர் <span class="req">*</span></label><input class="f" id="f_name" value="'+esc(v.petitioner_name)+'">'+
   '<div class="grel"><div><label class="l">உறவு</label><select class="f" id="f_rel">'+opt(RELS,v.relation)+'</select></div><div><label class="l">உறவினர் பெயர்</label><input class="f" id="f_relname" value="'+esc(v.relative_name)+'"></div></div>'+
   '<label class="l">முகவரி</label><textarea class="f" id="f_addr" placeholder="கதவு எண், தெரு, கிராமம்">'+esc(v.address)+'</textarea>'+
@@ -334,12 +382,17 @@ function renderForm(id){
   '<div class="g2"><div><label class="l">சர்வே எண்</label><input class="f" id="f_survey" placeholder="125/3A" value="'+esc(v.survey_no)+'"></div><div><label class="l">பட்டா எண்</label><input class="f" id="f_patta" inputmode="numeric" value="'+esc(v.patta_no)+'"></div></div>'+
   '<label class="l">மனுவின் தன்மை <span class="req">*</span></label><select class="f" id="f_type"><option value="">-- தேர்வு செய்யவும் --</option>'+opt(TYPES,v.petition_type)+'</select>'+
   '<div id="otherWrap" style="display:'+(v.petition_type==='மற்றவை'?'block':'none')+'"><label class="l">மற்றவை — விவரம் எழுதுக <span class="req">*</span></label><textarea class="f" id="f_other" placeholder="மனு எதைப் பற்றியது என்று எழுதவும்">'+esc(v.other_detail)+'</textarea></div>'+
-  '<div class="g2"><div><label class="l">பெற்ற தேதி <span class="req">*</span></label><input class="f" id="f_recv" type="date" value="'+esc(v.received_date)+'"></div><div><label class="l">முடிக்க வேண்டிய தேதி <span class="req">*</span></label><input class="f" id="f_due" type="date" value="'+esc(v.due_date)+'"></div></div>'+
+  '<label class="l">மனு எங்கு கொடுக்கப்பட்டது <span class="req">*</span></label><select class="f" id="f_src"><option value="">-- தேர்வு செய்யவும் --</option>'+opt(SOURCES,v.source)+'</select>'+
+  '<div id="srcWrap" style="display:'+(SRC_DETAIL.indexOf(v.source)>=0?'block':'none')+'"><label class="l"><span id="srcLbl">'+esc(v.source||'')+'</span> — விவரம் எழுதுக <span class="req">*</span></label><input class="f" id="f_srcd" value="'+esc(v.source_detail)+'"></div>'+
+  '<div class="g2"><div><label class="l">மனு அளிக்கப்பட்ட தேதி</label><input class="f" id="f_sub" type="date" value="'+esc(v.submitted_date)+'"></div><div><label class="l">நம்மிடம் மனு வந்த தேதி <span class="req">*</span></label><input class="f" id="f_recv" type="date" value="'+esc(v.received_date)+'"></div></div>'+
+  '<label class="l">முடிக்க வேண்டிய தேதி (விருப்பம்)</label><input class="f" id="f_due" type="date" value="'+esc(v.due_date)+'">'+
   (p?'':'<label class="l">பதிவு செய்தவர்</label><div class="f" style="display:flex;align-items:center;background:var(--bg)">👤 '+esc(profile.role)+' — '+esc(profile.full_name)+'</div>'+
   '<label class="l">மனு நகல் / புகைப்படம் (விருப்பம்)</label><label class="drop" for="f_files">📎 கோப்பு / புகைப்படம் இணைக்க<input type="file" id="f_files" multiple accept="image/*,application/pdf" style="display:none"></label><div id="fsel" class="muted" style="margin-top:6px"></div>')+
   '<div class="err" id="ferr"></div><button class="btn pri blk" id="fsave" style="margin-top:16px">'+(p?'மாற்றங்களைச் சேமி':'சேமி')+'</button></div></div></div>';
   $('#bk').onclick=function(){history.length>1?history.back():go('home');};
   $('#f_type').onchange=function(){$('#otherWrap').style.display=this.value==='மற்றவை'?'block':'none';};
+  Array.prototype.forEach.call(document.querySelectorAll('#f_vil .segb'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#f_vil .segb'),function(x){x.classList.remove('on');});b.classList.add('on');$('#ferr').textContent='';};});
+  $('#f_src').onchange=function(){var sd=SRC_DETAIL.indexOf(this.value)>=0;$('#srcWrap').style.display=sd?'block':'none';$('#srcLbl').textContent=this.value;$('#ferr').textContent='';};
   $('#f_phone').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10);};
   var fi=$('#f_files');if(fi)fi.onchange=function(){$('#fsel').textContent=fi.files.length?fi.files.length+' கோப்பு தேர்வு செய்யப்பட்டது':'';};
   Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.addEventListener('input',function(){$('#ferr').textContent='';});});
@@ -348,15 +401,20 @@ function renderForm(id){
       petitioner_name:$('#f_name').value.trim(),relation:$('#f_rel').value,relative_name:$('#f_relname').value.trim(),
       address:$('#f_addr').value.trim(),phone:$('#f_phone').value.trim(),survey_no:$('#f_survey').value.trim(),patta_no:$('#f_patta').value.trim(),
       petition_type:$('#f_type').value,other_detail:$('#f_type').value==='மற்றவை'?$('#f_other').value.trim():null,
-      received_date:$('#f_recv').value,due_date:$('#f_due').value
+      received_date:$('#f_recv').value,due_date:$('#f_due').value||null,
+      village:(function(){var o=$('#f_vil .segb.on');return o?o.dataset.v:'';})(),source:$('#f_src').value,source_detail:SRC_DETAIL.indexOf($('#f_src').value)>=0?$('#f_srcd').value.trim():null,submitted_date:$('#f_sub').value||null
     };
     var e='';
-    if(!d.petitioner_name)e='மனுதாரர் பெயரை உள்ளிடவும்';
+    if(!d.village)e='கிராமத்தைத் தேர்வு செய்யவும்';
+    else if(!d.petitioner_name)e='மனுதாரர் பெயரை உள்ளிடவும்';
     else if(!/^\d{10}$/.test(d.phone))e='10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்';
     else if(!d.petition_type)e='மனுவின் தன்மையைத் தேர்வு செய்யவும்';
     else if(d.petition_type==='மற்றவை'&&!d.other_detail)e='"மற்றவை" என்றால் என்ன என்று விவரம் எழுதவும்';
-    else if(!d.received_date||!d.due_date)e='தேதிகளை உள்ளிடவும்';
-    else if(d.due_date<d.received_date)e='முடிக்க வேண்டிய தேதி, பெற்ற தேதிக்கு முன் இருக்கக் கூடாது';
+    else if(!d.source)e='மனு எங்கு கொடுக்கப்பட்டது என்பதைத் தேர்வு செய்யவும்';
+    else if(SRC_DETAIL.indexOf(d.source)>=0&&!d.source_detail)e='"'+d.source+'" — விவரம் எழுதவும்';
+    else if(!d.received_date)e='நம்மிடம் மனு வந்த தேதியை உள்ளிடவும்';
+    else if(d.submitted_date&&d.submitted_date>d.received_date)e='மனு அளித்த தேதி, நம்மிடம் வந்த தேதிக்குப் பின் இருக்கக் கூடாது';
+    else if(d.due_date&&d.due_date<d.received_date)e='முடிக்க வேண்டிய தேதி, வந்த தேதிக்கு முன் இருக்கக் கூடாது';
     if(e){$('#ferr').textContent=e;return;}
     var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span> சேமிக்கிறது…';
     var files=fi?Array.prototype.slice.call(fi.files):[];
@@ -409,14 +467,15 @@ function uploadMany(pid,files,kind){
   return chain.then(function(){if(fails)toast(fails+' கோப்பு பதிவேற்றம் தோல்வி. மீண்டும் முயலவும்');});
 }
 function isNative(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
-function openFile(path){
+function openFile(path,bucket){
+  bucket=bucket||BUCKET;
   if(isNative()){
     toast('கோப்பு திறக்கிறது…');
-    sb.storage.from(BUCKET).createSignedUrl(path,3600).then(function(r){if(r.error)throw r.error;location.href=r.data.signedUrl;}).catch(function(e){toast(errMsg(e));});
+    sb.storage.from(bucket).createSignedUrl(path,3600).then(function(r){if(r.error)throw r.error;location.href=r.data.signedUrl;}).catch(function(e){toast(errMsg(e));});
     return;
   }
   var w=window.open('','_blank');
-  sb.storage.from(BUCKET).createSignedUrl(path,3600).then(function(r){if(r.error)throw r.error;if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}).catch(function(e){if(w)w.close();toast(errMsg(e));});
+  sb.storage.from(bucket).createSignedUrl(path,3600).then(function(r){if(r.error)throw r.error;if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}).catch(function(e){if(w)w.close();toast(errMsg(e));});
 }
 function addNote(pid,text){return sb.from('petition_notes').insert({petition_id:pid,note:text,author_id:user.id,author_name:profile.full_name}).then(function(r){if(r.error)throw r.error;});}
 
@@ -432,10 +491,10 @@ function renderDetail(id){
   app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>மனு #'+p.id+'</h1>'+(isVao?'<button class="ib" id="del" aria-label="நீக்கு">🗑</button>':'')+'</header><div class="pad">'+
   '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-size:17px;font-weight:600">'+esc(p.petitioner_name)+'</div><span class="pill '+pl[0]+'">'+pl[1]+'</span></div>'+
   '<div class="muted" style="margin-bottom:10px">'+esc(typeLabel(p))+'</div>'+
-  '<dl class="kv"><dt>உறவினர்</dt><dd>'+(p.relative_name?esc(p.relation||'')+' '+esc(p.relative_name):'-')+'</dd>'+
+  '<dl class="kv"><dt>கிராமம்</dt><dd>'+(esc(p.village)||'-')+'</dd><dt>மனு கொடுத்த இடம்</dt><dd>'+(p.source?esc(p.source)+(p.source_detail?' — '+esc(p.source_detail):''):'-')+'</dd><dt>உறவினர்</dt><dd>'+(p.relative_name?esc(p.relation||'')+' '+esc(p.relative_name):'-')+'</dd>'+
   '<dt>முகவரி</dt><dd>'+(esc(p.address)||'-')+'</dd><dt>தொலைபேசி</dt><dd>'+tel+'</dd>'+
   '<dt>சர்வே எண்</dt><dd>'+(esc(p.survey_no)||'-')+'</dd><dt>பட்டா எண்</dt><dd>'+(esc(p.patta_no)||'-')+'</dd>'+
-  '<dt>பெற்ற தேதி</dt><dd>'+fd(p.received_date)+'</dd><dt>முடிக்க வேண்டியது</dt><dd>'+fd(p.due_date)+'</dd>'+
+  '<dt>மனு அளித்த தேதி</dt><dd>'+fd(p.submitted_date)+'</dd><dt>நம்மிடம் வந்தது</dt><dd>'+fd(p.received_date)+'</dd><dt>முடிக்க வேண்டியது</dt><dd>'+fd(p.due_date)+'</dd>'+
   '<dt>பதிவு செய்தவர்</dt><dd>'+(esc(p.registered_by_name)||'-')+'</dd></dl>'+
   (s==='late'?'<div class="latebox">முடிக்க வேண்டிய தேதி கடந்துவிட்டது</div>':'')+
   (s==='done'?'<div class="donebox"><b>பணி முடிந்தது — '+fd(p.completed_at)+'</b>'+(p.completed_by_name?' ('+esc(p.completed_by_name)+')':'')+'<div style="white-space:pre-wrap;color:var(--t);margin-top:4px">'+esc(p.completion_note||'')+'</div></div>':'')+
@@ -444,11 +503,12 @@ function renderDetail(id){
   (s==='done'?'':'<button class="btn ok blk" id="cmp" style="margin-top:10px">✓ பணி முடிந்தது</button>'):'<div class="muted" style="margin-top:12px">இந்த மனுவின் மீது VAO நடவடிக்கை எடுப்பார். நிலையை இங்கே பார்க்கலாம்.</div>')+'</div>'+
   (isVao?'<div class="card"><h2 class="sec">பணிக் குறிப்புகள்</h2><div id="notes"><span class="spin" style="color:var(--t3)"></span></div>'+
   (s==='done'?'':'<div style="display:flex;gap:8px;margin-top:8px"><textarea class="f" id="nt" placeholder="இன்று செய்த பணி பற்றிய குறிப்பு…" style="min-height:46px"></textarea><button class="btn pri" id="nadd" style="flex:none">சேர்</button></div><div class="err" id="nerr"></div>')+'</div>':'')+
-  '<div class="card"><h2 class="sec">கோப்புகள்</h2><div class="files" id="files"><span class="spin" style="color:var(--t3)"></span></div>'+
+  '<button class="btn blk" id="addev" style="margin-bottom:12px;color:var(--p);border-color:var(--p)">📅 இந்த மனுவுக்கு சந்திப்பு / பணி சேர்</button><div class="card"><h2 class="sec">கோப்புகள்</h2><div class="files" id="files"><span class="spin" style="color:var(--t3)"></span></div>'+
   '<label class="drop" style="margin-top:10px" for="up">⬆ கோப்பு / புகைப்படம் பதிவேற்று<input type="file" id="up" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none"></label><div id="upst" class="muted" style="margin-top:6px"></div></div>'+
   '</div></div>';
   $('#bk').onclick=function(){history.length>1?history.back():go('home');};
   var edt=$('#edt');if(edt)edt.onclick=function(){go('edit/'+p.id);};
+  $('#addev').onclick=function(){go('event-new?p='+p.id);};
   var due=$('#due');if(due)due.onclick=function(){dueModal(p);};
   var cmp=$('#cmp');if(cmp)cmp.onclick=function(){completeModal(p);};
   var reo=$('#reo');if(reo)reo.onclick=function(){
@@ -494,6 +554,154 @@ function loadFiles(pid){
       return '<div class="file" data-path="'+esc(f.storage_path)+'"><span>'+ic+'</span><div class="m">'+esc(f.file_name)+'<div class="k">'+esc(f.kind)+' · '+fdt(f.created_at)+' · '+esc(f.uploaded_by_name||'')+'</div></div><span style="color:var(--p)">திற</span></div>';}).join('');
     Array.prototype.forEach.call(el.querySelectorAll('.file'),function(x){x.onclick=function(){openFile(x.dataset.path);};});
   });
+}
+
+/* ---------- clock + calendar ---------- */
+function ymd(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+function fmtTime(t){var p=String(t).split(':'),h=+p[0];return (h%12||12)+':'+p[1]+'<small>'+(h<12?'காலை':'மாலை')+'</small>';}
+function fmtTimePlain(t){var p=String(t).split(':'),h=+p[0];return (h%12||12)+':'+p[1]+(h<12?' காலை':' மாலை');}
+function startClock(){
+  if(window.__clk)clearInterval(window.__clk);
+  var f=function(){var el=$('#clk');if(!el){clearInterval(window.__clk);return;}
+    var d=new Date(),h=d.getHours(),m=d.getMinutes();
+    el.innerHTML=(h%12||12)+':'+(m<10?'0':'')+m+'<small>'+(h<12?'காலை':(h<16?'மதியம்':(h<19?'மாலை':'இரவு')))+'</small>';
+    $('#cdate').innerHTML=TDAYS[d.getDay()]+'<br>'+(d.getDate()<10?'0':'')+d.getDate()+' '+TMON[d.getMonth()]+' '+d.getFullYear();};
+  f();window.__clk=setInterval(f,20000);
+}
+function loadEvents(){
+  return sb.from('calendar_events').select('*').gte('event_date',addDays(todayStr(),-120)).order('event_date',{ascending:true}).then(function(r){
+    if(r.error)throw r.error;events=r.data||[];drawCal();syncReminders();
+  }).catch(function(e){var c=$('#cal');if(c)c.insertAdjacentHTML('beforeend','<div class="err">'+esc(errMsg(e))+'</div>');});
+}
+function drawCal(){
+  var el=$('#cal');if(!el)return;
+  if(!calSel)calSel=todayStr();
+  if(!calMonth)calMonth=calSel.slice(0,7);
+  var y=+calMonth.slice(0,4),mo=+calMonth.slice(5,7)-1,first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay());
+  var evd={},dued={},t=todayStr();
+  events.forEach(function(e){evd[e.event_date]=1;});
+  petitions.forEach(function(p){if(p.due_date&&p.status!=='முடிந்தது')dued[p.due_date]=1;});
+  var h='<div class="calhd"><button class="ib2" id="cprev" aria-label="முந்தைய மாதம்">‹</button><b>'+TMON[mo]+' '+y+'</b><button class="ib2" id="cnext" aria-label="அடுத்த மாதம்">›</button></div><div class="calg">';
+  ['ஞா','தி','செ','பு','வி','வெ','ச'].forEach(function(w){h+='<span class="cw">'+w+'</span>';});
+  for(var i=0;i<42;i++){var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=ymd(d);
+    if(i===35&&d.getMonth()!==mo)break;
+    h+='<button class="cd'+(d.getMonth()!==mo?' co':'')+(k===t?' ct':'')+(k===calSel?' cs':'')+'" data-d="'+k+'">'+d.getDate()+'<i>'+(evd[k]?'<em class="de"></em>':'')+(dued[k]?'<em class="dd"></em>':'')+'</i></button>';}
+  h+='</div><div class="callg"><span><em class="de"></em> பணி / சந்திப்பு</span><span><em class="dd"></em> மனு முடிக்க வேண்டிய நாள்</span></div>';
+  var sel=events.filter(function(e){return e.event_date===calSel;}).sort(function(a,b){return String(a.event_time||'99').localeCompare(String(b.event_time||'99'));});
+  var dp=petitions.filter(function(p){return p.due_date===calSel&&p.status!=='முடிந்தது';});
+  h+='<div class="agh"><b>'+(calSel===t?'இன்று':TDAYS[new Date(calSel+'T00:00:00').getDay()])+' — '+fd(calSel).slice(0,5)+'</b><button class="btn pri sm" id="evadd">＋ பணி / சந்திப்பு</button></div>';
+  if(!sel.length&&!dp.length)h+='<div class="muted" style="padding:6px 2px">இந்த நாளில் பணிகள் இல்லை</div>';
+  sel.forEach(function(e){var other=user&&e.owner_id!==user.id;
+    h+='<div class="ev'+(e.done?' evdone':'')+'" data-e="'+e.id+'"><span class="evt">'+(e.event_time?fmtTime(e.event_time):'நாள்')+'</span><div class="evm"><div class="evn">'+esc(e.title)+'</div><div class="evs">'+[e.person_phone?'📞 '+esc(e.person_phone):'',e.petition_id?'மனு #'+e.petition_id:'',(e.remind_minutes!=null&&!e.done)?'⏰ நினைவூட்டல்':'',other?'👤 '+esc(e.owner_name||''):''].filter(Boolean).join(' · ')+'</div></div><span class="evk k'+EV_KINDS.indexOf(e.kind)+'">'+(e.done?'✓ முடிந்தது':esc(e.kind))+'</span></div>';});
+  dp.forEach(function(p){h+='<div class="ev evdue" data-p="'+p.id+'"><span class="evt">மனு</span><div class="evm"><div class="evn">#'+p.id+' '+esc(p.petitioner_name)+'</div><div class="evs">'+esc(typeLabel(p))+'</div></div><span class="evk kd">முடிக்க வேண்டியது</span></div>';});
+  el.innerHTML=h;
+  $('#cprev').onclick=function(){calMonth=ymd(new Date(y,mo-1,1)).slice(0,7);drawCal();};
+  $('#cnext').onclick=function(){calMonth=ymd(new Date(y,mo+1,1)).slice(0,7);drawCal();};
+  Array.prototype.forEach.call(el.querySelectorAll('.cd'),function(b){b.onclick=function(){calSel=b.dataset.d;calMonth=calSel.slice(0,7);drawCal();};});
+  $('#evadd').onclick=function(){go('event-new?d='+calSel);};
+  Array.prototype.forEach.call(el.querySelectorAll('[data-e]'),function(x){x.onclick=function(){eventModal(+x.dataset.e);};});
+  Array.prototype.forEach.call(el.querySelectorAll('[data-p]'),function(x){x.onclick=function(){go('p/'+x.dataset.p);};});
+}
+function remLabel(v){for(var i=0;i<REMINDS.length;i++)if(REMINDS[i][0]===v)return REMINDS[i][1];return v==null?'வேண்டாம்':v+' நிமி';}
+function eventModal(id){
+  var e=null;events.forEach(function(x){if(x.id===id)e=x;});if(!e)return;
+  var mine=!!(user&&e.owner_id===user.id),can=mine||isVaoUser();
+  var m=modal('<h3>'+esc(e.title)+'</h3><p class="muted">'+esc(e.kind)+' · '+fd(e.event_date)+(e.event_time?' · '+fmtTimePlain(e.event_time):'')+(!mine?' · 👤 '+esc(e.owner_name||''):'')+'</p>'+
+   '<dl class="kv" style="margin-top:8px">'+(e.person_name?'<dt>யாருடன்</dt><dd>'+esc(e.person_name)+'</dd>':'')+(e.person_phone?'<dt>தொலைபேசி</dt><dd><a href="tel:'+esc(e.person_phone)+'" style="color:var(--p)">📞 '+esc(e.person_phone)+'</a></dd>':'')+(e.petition_id?'<dt>மனு</dt><dd><a href="#p/'+e.petition_id+'" id="evp" style="color:var(--p)">#'+e.petition_id+' திற</a></dd>':'')+'<dt>நினைவூட்டல்</dt><dd>'+remLabel(e.remind_minutes)+'</dd>'+(e.note?'<dt>குறிப்பு</dt><dd style="white-space:pre-wrap">'+esc(e.note)+'</dd>':'')+'</dl>'+
+   (can?'<div class="acts" style="margin-top:14px"><button class="btn" id="eve">✎ திருத்து</button><button class="btn dng" id="evx">🗑 நீக்கு</button></div><button class="btn '+(e.done?'':'ok ')+'blk" id="evd" style="margin-top:10px">'+(e.done?'↺ மீண்டும் நிலுவைக்கு':'✓ முடிந்தது')+'</button>':'')+
+   '<button class="btn blk" id="evc" style="margin-top:10px">மூடு</button>');
+  $('#evc',m).onclick=function(){m.remove();};
+  var evp=$('#evp',m);if(evp)evp.onclick=function(){m.remove();};
+  if(!can)return;
+  $('#eve',m).onclick=function(){m.remove();go('event-edit/'+e.id);};
+  $('#evx',m).onclick=function(){if(!confirm('இந்தப் பணியை நீக்கவா?'))return;sb.from('calendar_events').delete().eq('id',e.id).then(function(r){if(r.error)throw r.error;m.remove();toast('நீக்கப்பட்டது');loadEvents();}).catch(function(x){toast(errMsg(x));});};
+  $('#evd',m).onclick=function(){sb.from('calendar_events').update({done:!e.done}).eq('id',e.id).then(function(r){if(r.error)throw r.error;m.remove();loadEvents();}).catch(function(x){toast(errMsg(x));});};
+}
+function renderEventForm(id,q){
+  var e=null;if(id){events.forEach(function(x){if(x.id===id)e=x;});if(!e){toast('பணி கிடைக்கவில்லை');return go('home');}}
+  var pp=q.p?findP(+q.p):null;
+  var v=e||{kind:pp?'சந்திப்பு':'பணி',title:pp?pp.petitioner_name+' — '+pp.petition_type:'',event_date:q.d||todayStr(),event_time:'',person_name:pp?pp.petitioner_name:'',person_phone:pp?pp.phone:'',petition_id:pp?pp.id:null,remind_minutes:30,note:''};
+  var popts='<option value="">— இல்லை —</option>'+sortList(petitions.slice()).map(function(p){return '<option value="'+p.id+'"'+(p.id===v.petition_id?' selected':'')+'>#'+p.id+' '+esc(p.petitioner_name)+' — '+esc(p.petition_type)+'</option>';}).join('');
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>'+(e?'பணி / சந்திப்பு திருத்து':'புதிய பணி / சந்திப்பு')+'</h1></header><div class="pad"><div class="card">'+
+  '<label class="l">வகை</label><div class="chips2" id="e_kind">'+EV_KINDS.map(function(k){return '<button type="button" class="chip'+(k===v.kind?' sel':'')+'" data-v="'+esc(k)+'">'+esc(k)+'</button>';}).join('')+'</div>'+
+  '<label class="l">தலைப்பு <span class="req">*</span></label><input class="f" id="e_title" value="'+esc(v.title)+'">'+
+  '<div class="g2"><div><label class="l">தேதி <span class="req">*</span></label><input class="f" id="e_date" type="date" value="'+esc(v.event_date)+'"></div><div><label class="l">நேரம்</label><input class="f" id="e_time" type="time" value="'+esc(String(v.event_time||'').slice(0,5))+'"></div></div>'+
+  '<div class="g2"><div><label class="l">யாருடன் (பெயர்)</label><input class="f" id="e_pn" value="'+esc(v.person_name)+'"></div><div><label class="l">தொலைபேசி</label><input class="f" id="e_pp" type="tel" inputmode="numeric" maxlength="10" value="'+esc(v.person_phone)+'"></div></div>'+
+  '<label class="l">தொடர்புடைய மனு (விருப்பம்)</label><select class="f" id="e_pet">'+popts+'</select>'+
+  '<label class="l">நினைவூட்டல்</label><div class="chips2" id="e_rem">'+REMINDS.map(function(r){return '<button type="button" class="chip'+(r[0]===v.remind_minutes?' sel':'')+'" data-v="'+(r[0]==null?'':r[0])+'">'+r[1]+'</button>';}).join('')+'</div>'+
+  (isNative()?'':'<p class="muted" style="margin-top:4px">நினைவூட்டல் notification, போனில் நிறுவிய app-ல் மட்டுமே வரும்.</p>')+
+  '<label class="l">குறிப்பு</label><textarea class="f" id="e_note">'+esc(v.note)+'</textarea>'+
+  '<div class="err" id="eerr"></div><button class="btn pri blk" id="esave" style="margin-top:16px">சேமி</button></div></div></div>';
+  $('#bk').onclick=function(){history.length>1?history.back():go('home');};
+  var chipsel=function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel+' .chip'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll(sel+' .chip'),function(x){x.classList.remove('sel');});b.classList.add('sel');};});};
+  chipsel('#e_kind');chipsel('#e_rem');
+  $('#e_pp').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10);};
+  $('#e_title').oninput=function(){$('#eerr').textContent='';};
+  $('#esave').onclick=function(){
+    var k=$('#e_kind .chip.sel'),r=$('#e_rem .chip.sel');
+    var d={kind:k?k.dataset.v:'பணி',title:$('#e_title').value.trim(),event_date:$('#e_date').value,event_time:$('#e_time').value||null,person_name:$('#e_pn').value.trim()||null,person_phone:$('#e_pp').value.trim()||null,petition_id:$('#e_pet').value?+$('#e_pet').value:null,remind_minutes:(r&&r.dataset.v!=='')?+r.dataset.v:null,note:$('#e_note').value.trim()||null};
+    if(!d.title){$('#eerr').textContent='தலைப்பை எழுதவும்';return;}
+    if(!d.event_date){$('#eerr').textContent='தேதியைத் தேர்வு செய்யவும்';return;}
+    var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>';
+    var pr;if(e)pr=sb.from('calendar_events').update(d).eq('id',e.id);else{d.owner_id=user.id;d.owner_name=profile.full_name;pr=sb.from('calendar_events').insert(d);}
+    pr.then(function(res){if(res.error)throw res.error;if(d.remind_minutes!=null)askNotifPerm();calSel=d.event_date;calMonth=calSel.slice(0,7);toast('சேமிக்கப்பட்டது');location.replace('#home');}).catch(function(x){b.disabled=false;b.textContent='சேமி';$('#eerr').textContent=errMsg(x);});
+  };
+}
+function askNotifPerm(){var P=window.Capacitor&&window.Capacitor.Plugins;if(!isNative()||!P||!P.LocalNotifications)return;P.LocalNotifications.requestPermissions().then(function(){syncReminders();}).catch(function(){});}
+function syncReminders(){
+  var P=window.Capacitor&&window.Capacitor.Plugins;if(!isNative()||!P||!P.LocalNotifications||!user)return;
+  var LN=P.LocalNotifications,now=Date.now();
+  LN.checkPermissions().then(function(st){if(st.display!=='granted')return;
+    return LN.getPending().then(function(pd){var ids=(pd.notifications||[]).map(function(n){return {id:n.id};});return ids.length?LN.cancel({notifications:ids}):null;}).then(function(){
+      var list=[];events.forEach(function(e){if(e.owner_id!==user.id||e.done||e.remind_minutes==null)return;
+        var at=new Date(e.event_date+'T'+(e.event_time?String(e.event_time).slice(0,5):'09:00')+':00');at=new Date(at.getTime()-e.remind_minutes*60000);
+        if(at.getTime()<=now)return;
+        list.push({id:e.id,title:'⏰ '+e.title,body:(e.event_time?fmtTimePlain(e.event_time)+' · ':'')+e.kind+(e.person_name?' · '+e.person_name:''),schedule:{at:at,allowWhileIdle:true}});});
+      if(list.length)return LN.schedule({notifications:list});
+    });
+  }).catch(function(){});
+}
+
+/* ---------- my documents (VAO) ---------- */
+function renderDocs(){
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>என் கோப்புகள்</h1></header><div class="pad">'+
+  '<div class="search"><span aria-hidden="true">🔍</span><input id="dq" type="search" placeholder="கோப்பின் பெயரால் தேடு"></div>'+
+  '<div class="chips" id="dcats"></div><div id="dlist"><span class="spin" style="color:var(--t3)"></span></div></div><button class="fab" id="dup">⬆ பதிவேற்று</button></div>';
+  $('#bk').onclick=function(){go('home');};
+  $('#dq').oninput=drawDocs;
+  $('#dup').onclick=docUploadModal;
+  loadDocs();
+}
+function loadDocs(){sb.from('vao_documents').select('*').order('created_at',{ascending:false}).then(function(r){if(r.error)throw r.error;docs=r.data||[];drawDocs();}).catch(function(e){var el=$('#dlist');if(el)el.innerHTML='<div class="err">'+esc(errMsg(e))+'</div>';});}
+function fsize(n){if(!n)return '';return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';}
+function drawDocs(){
+  var el=$('#dlist'),ce=$('#dcats');if(!el)return;
+  var q=($('#dq').value||'').trim().toLowerCase();
+  ce.innerHTML='<button class="chip'+(docCat===''?' sel':'')+'" data-c="">அனைத்தும் ('+docs.length+')</button>'+DOC_CATS.map(function(c){var n=docs.filter(function(d){return d.category===c;}).length;return '<button class="chip'+(docCat===c?' sel':'')+'" data-c="'+esc(c)+'">'+esc(c)+(n?' ('+n+')':'')+'</button>';}).join('');
+  Array.prototype.forEach.call(ce.querySelectorAll('.chip'),function(b){b.onclick=function(){docCat=b.dataset.c;drawDocs();};});
+  var a=docs.filter(function(d){return (!docCat||d.category===docCat)&&(!q||((d.title||'')+' '+d.file_name+' '+(d.note||'')).toLowerCase().indexOf(q)>=0);});
+  if(!a.length){el.innerHTML='<div class="empty">'+(docs.length?'இந்தத் தேடலுக்கு கோப்புகள் இல்லை':'அரசாணைகள், படிவங்கள், பதிவேடுகள் போன்ற கோப்புகளைச் சேமிக்க கீழே உள்ள "பதிவேற்று" பொத்தானை அழுத்தவும்')+'</div>';return;}
+  el.innerHTML=a.map(function(d){var ic=/\.pdf$/i.test(d.file_name)?'📄':/\.(jpe?g|png|webp|heic|gif)$/i.test(d.file_name)?'🖼':/\.(xlsx?|csv)$/i.test(d.file_name)?'📊':'📎';
+    return '<div class="file" data-id="'+d.id+'"><span style="font-size:20px">'+ic+'</span><div class="m">'+esc(d.title||d.file_name)+'<div class="k">'+esc(d.category)+' · '+fd(d.created_at)+(d.size_bytes?' · '+fsize(d.size_bytes):'')+(d.note?' · '+esc(d.note):'')+'</div></div><button class="ib2" data-x="'+d.id+'" aria-label="நீக்கு">🗑</button></div>';}).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('.file'),function(x){x.onclick=function(ev){if(ev.target.closest('[data-x]'))return;var d=docs.filter(function(y){return y.id===+x.dataset.id;})[0];if(d)openFile(d.storage_path,DOC_BUCKET);};});
+  Array.prototype.forEach.call(el.querySelectorAll('[data-x]'),function(b){b.onclick=function(){var d=docs.filter(function(y){return y.id===+b.dataset.x;})[0];if(!d||!confirm('"'+(d.title||d.file_name)+'" நீக்கவா?'))return;sb.storage.from(DOC_BUCKET).remove([d.storage_path]).then(function(){return sb.from('vao_documents').delete().eq('id',d.id);}).then(function(r){if(r&&r.error)throw r.error;toast('நீக்கப்பட்டது');loadDocs();}).catch(function(e){toast(errMsg(e));});};});
+}
+function docUploadModal(){
+  var m=modal('<h3>கோப்பு பதிவேற்று</h3><label class="drop" for="dfile" style="margin-top:8px">📎 கோப்பு / புகைப்படம் தேர்வு செய்<input type="file" id="dfile" style="display:none"></label><div id="dfn" class="muted" style="margin-top:6px"></div>'+
+  '<label class="l">பெயர்</label><input class="f" id="dtitle">'+
+  '<label class="l">வகை</label><div class="chips2" id="dcat">'+DOC_CATS.map(function(c,i){return '<button type="button" class="chip'+((docCat?c===docCat:i===DOC_CATS.length-1)?' sel':'')+'" data-v="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>'+
+  '<label class="l">குறிப்பு (விருப்பம்)</label><input class="f" id="dnote">'+
+  '<div class="err" id="derr"></div><div class="acts" style="margin-top:14px"><button class="btn" id="dc">ரத்து</button><button class="btn pri" id="ds">சேமி</button></div>');
+  var fi=$('#dfile',m);fi.onchange=function(){var f=fi.files[0];$('#dfn',m).textContent=f?f.name+' · '+fsize(f.size):'';if(f&&!$('#dtitle',m).value)$('#dtitle',m).value=f.name.replace(/\.[^.]+$/,'');$('#derr',m).textContent='';};
+  Array.prototype.forEach.call(m.querySelectorAll('#dcat .chip'),function(b){b.onclick=function(){Array.prototype.forEach.call(m.querySelectorAll('#dcat .chip'),function(x){x.classList.remove('sel');});b.classList.add('sel');};});
+  $('#dc',m).onclick=function(){m.remove();};
+  $('#ds',m).onclick=function(){var f=fi.files[0];if(!f){$('#derr',m).textContent='கோப்பைத் தேர்வு செய்யவும்';return;}
+    var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>';
+    var cs=$('#dcat .chip.sel',m),cat=cs?cs.dataset.v:'மற்றவை',title=$('#dtitle',m).value.trim()||f.name,note=$('#dnote',m).value.trim()||null;
+    compressImage(f).then(function(cf){var ext=(cf.name.match(/\.([a-z0-9]{1,5})$/i)||[,'bin'])[1].toLowerCase();var path=user.id+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
+      return sb.storage.from(DOC_BUCKET).upload(path,cf,{contentType:cf.type||'application/octet-stream',upsert:false}).then(function(r){if(r.error)throw r.error;return sb.from('vao_documents').insert({storage_path:path,file_name:f.name,title:title,category:cat,note:note,size_bytes:cf.size,uploaded_by:user.id});});
+    }).then(function(r){if(r.error)throw r.error;m.remove();toast('சேமிக்கப்பட்டது');loadDocs();}).catch(function(e){b.disabled=false;b.textContent='சேமி';$('#derr',m).textContent=errMsg(e);});
+  };
 }
 
 /* ---------- assistants (VAO) ---------- */
