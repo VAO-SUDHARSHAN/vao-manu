@@ -214,3 +214,67 @@ create policy "vao docs upload" on storage.objects for insert to authenticated
 drop policy if exists "vao docs delete" on storage.objects;
 create policy "vao docs delete" on storage.objects for delete to authenticated
   using (bucket_id = 'vao-docs' and public.is_vao());
+
+-- ===== v1.6: மனு எண் / ஆண்டு, உதவியாளர் குறிப்புகள், கோப்பு folder-கள் =====
+
+-- மனு எண்: ஒவ்வொரு ஆண்டும் 1 முதல் (நம்மிடம் வந்த தேதியின் ஆண்டு). நீக்கிய எண் மீண்டும் வழங்கப்படாது.
+alter table public.petitions add column if not exists petition_no int;
+alter table public.petitions add column if not exists petition_year int;
+create table if not exists public.petition_counters (year int primary key, last_no int not null default 0);
+alter table public.petition_counters enable row level security;
+revoke all on public.petition_counters from anon, authenticated;
+
+create or replace function public.assign_petition_no() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare y int; n int;
+begin
+  if tg_op = 'UPDATE' then new.petition_no := old.petition_no; new.petition_year := old.petition_year; return new; end if;
+  y := extract(year from coalesce(new.received_date, current_date))::int;
+  insert into public.petition_counters as c (year, last_no) values (y, 1)
+    on conflict (year) do update set last_no = c.last_no + 1
+    returning last_no into n;
+  new.petition_year := y; new.petition_no := n;
+  return new;
+end $$;
+drop trigger if exists trg_petition_no on public.petitions;
+create trigger trg_petition_no before insert or update of petition_no, petition_year on public.petitions
+  for each row execute function public.assign_petition_no();
+
+-- ஏற்கெனவே உள்ள மனுக்களுக்கு (இருந்தால்) எண் வழங்கு
+do $$ declare r record; y int; n int; begin
+  for r in select id, received_date from public.petitions where petition_no is null order by received_date nulls last, id loop
+    y := extract(year from coalesce(r.received_date, current_date))::int;
+    insert into public.petition_counters as c (year, last_no) values (y, 1)
+      on conflict (year) do update set last_no = c.last_no + 1 returning last_no into n;
+    alter table public.petitions disable trigger trg_petition_no;
+    update public.petitions set petition_no = n, petition_year = y where id = r.id;
+    alter table public.petitions enable trigger trg_petition_no;
+  end loop;
+end $$;
+create unique index if not exists petitions_year_no on public.petitions (petition_year, petition_no);
+
+-- உதவியாளர்: தான் பதிவு செய்த மனுவின் குறிப்புகளைப் பார்க்கவும் எழுதவும் முடியும்
+drop policy if exists "notes read" on public.petition_notes;
+create policy "notes read" on public.petition_notes for select to authenticated
+  using (public.is_vao() or public.owns_petition(petition_id));
+drop policy if exists "notes insert" on public.petition_notes;
+create policy "notes insert" on public.petition_notes for insert to authenticated
+  with check (author_id = auth.uid() and (public.is_vao() or public.owns_petition(petition_id)));
+
+-- என் கோப்புகள்: VAO உருவாக்கும் folder-கள் (உள்ளே folder-ம் உருவாக்கலாம்)
+create table if not exists public.vao_folders (
+  id bigserial primary key,
+  name text not null check (length(trim(name)) between 1 and 60),
+  parent_id bigint references public.vao_folders(id) on delete restrict,
+  created_at timestamptz not null default now()
+);
+alter table public.vao_folders enable row level security;
+drop policy if exists "folders vao all" on public.vao_folders;
+create policy "folders vao all" on public.vao_folders for all to authenticated
+  using (public.is_vao()) with check (public.is_vao());
+grant select, insert, update, delete on public.vao_folders to authenticated;
+grant usage, select on sequence public.vao_folders_id_seq to authenticated;
+alter table public.vao_documents add column if not exists folder_id bigint references public.vao_folders(id) on delete restrict;
+
+-- பணி வகை 'மற்றவை' விவரம்
+alter table public.calendar_events add column if not exists kind_detail text;
