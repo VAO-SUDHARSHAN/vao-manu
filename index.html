@@ -136,8 +136,10 @@ header.top.hometop{display:block}.hrow{display:flex;align-items:center;gap:10px}
 .vsec{margin-top:12px}.vsec h4{margin:0 0 6px;color:var(--n);font-size:15px}.vsec p,.vsec li{font-size:14px;line-height:1.6;margin:0 0 6px}.vsec ul{padding-left:18px;margin:0}
 .vfact{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px}.vfact dt{color:var(--t2)}.vfact dd{margin:0}
 .disc{font-size:12px;color:var(--t3);margin-top:12px}
-.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.calc button{padding:14px 0;border-radius:12px;border:1px solid var(--bd);background:#fff;font:600 19px inherit;font-family:inherit;cursor:pointer}.calc .op{background:var(--p2);color:var(--n)}.calc .eq{background:var(--p);color:#fff;border-color:var(--p)}.calc .cl{color:var(--red)}
-.cdisp{background:var(--n);color:#fff;border-radius:12px;padding:10px 14px;text-align:right}.cdisp small{display:block;opacity:.7;min-height:18px;font-size:13px;word-break:break-all}.cdisp b{font-size:30px;word-break:break-all}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.calc button{height:58px;border-radius:16px;border:0;background:#f3f5f3;color:var(--n);font-family:inherit;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #dfe3df;font-variant-numeric:tabular-nums}.calc button:active{transform:translateY(2px);box-shadow:none}.calc .op{background:#dff1e2;color:#0f6b2b;font-size:27px}.calc .eq{background:linear-gradient(135deg,#3fb34f,#0f6b2b);color:#fff;font-size:28px;box-shadow:0 2px 0 #0b5422}.calc .cl{background:#fdecec;color:var(--red);box-shadow:0 2px 0 #f3d2d2}
+.htools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.htools.t3{grid-template-columns:repeat(3,1fr)}
+.htool{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px;cursor:pointer;text-align:center}.htool i{font-style:normal;font-size:26px;line-height:1}.htool:active{background:rgba(255,255,255,.28)}
+.cdisp{background:linear-gradient(135deg,#123d8a,#0b2d6b);color:#fff;border-radius:18px;padding:14px 18px 12px;text-align:right;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}.cdisp small{display:block;color:#f6d872;min-height:20px;font-size:15px;font-weight:700;word-break:break-all}.cdisp b{display:block;font-size:42px;font-weight:900;letter-spacing:.5px;word-break:break-all;font-variant-numeric:tabular-nums}
 .lu{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-top:10px}.lu .r{display:flex;justify-content:space-between;padding:7px 10px;border-radius:9px;background:var(--bg);font-size:14px}.lu .r b{color:var(--n)}
 .comp{position:relative;width:240px;height:240px;margin:10px auto}.comp .dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 55%,#f3faf4 56%);border:6px solid #e0b545;transition:transform .15s linear}
 .comp .dial span{position:absolute;left:50%;top:50%;font-weight:800;font-size:15px;transform-origin:0 0}
@@ -406,7 +408,7 @@ function renderHome(){
   var greet=profile?esc(profile.full_name)+' <small>'+esc(profile.role)+'</small>':'';
   app.innerHTML='<div class="wrap"><header class="top hometop"><div class="hrow"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></div><div class="clockrow"><span class="clk" id="clk"></span><span class="cdate" id="cdate"></span></div>'+
   '<div class="hchips">'+VILLAGES.map(function(v,i){return '<button class="hchip vil" data-vil="'+i+'">📍 '+esc(v)+'</button>';}).join('')+'</div>'+
-  '<div class="hchips"><button class="hchip" data-tool="calc">🧮 கால்குலேட்டர்</button><button class="hchip" data-tool="land">📐 நில அளவை மாற்றி</button><button class="hchip" data-tool="comp">🧭 திசைகாட்டி</button>'+(isVaoUser()?'<button class="hchip" data-tool="acc">📒 VAO கணக்குகள்</button>':'')+'</div></header>'+
+  '<div class="htools'+(isVaoUser()?'':' t3')+'"><button class="htool" data-tool="calc"><i>🧮</i>கால்குலேட்டர்</button><button class="htool" data-tool="land"><i>📐</i>நில அளவை<br>மாற்றி</button><button class="htool" data-tool="comp"><i>🧭</i>திசைகாட்டி</button>'+(isVaoUser()?'<button class="htool" data-tool="acc"><i>📒</i>VAO<br>கணக்குகள்</button>':'')+'</div></header>'+
   '<div class="pad"><div id="rembox"></div><div class="card calcard" id="cal"></div>'+(isVaoUser()?'<button class="doctile" id="docs">🗂<span><b>என் கோப்புகள்</b><small id="doccount">கோப்புச் சேமிப்பு இடம்</small></span><span class="arrow">›</span></button>':'')+'<div class="stats">'+
   '<button class="stat'+(filter==='pending'?' sel':'')+'" data-f="pending"><span>நிலுவையில்</span><b>'+c.pending+'</b></button>'+
   '<button class="stat s-warn'+(filter==='today'?' sel':'')+'" data-f="today"><span>இன்று முடிக்க</span><b>'+c.today+'</b></button>'+
@@ -437,7 +439,7 @@ function drawList(){
 function openMenu(){
   var old=$('.menu');if(old){old.remove();return;}
   var m=document.createElement('div');m.className='menu';
-  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button><button data-a="asst">👥 உதவியாளர் கணக்குகள்</button>':'')+'<button data-a="cfg">⚙ Supabase அமைப்பு</button><button data-a="out">↩ வெளியேறு</button>';
+  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button><button data-a="asst">👥 உதவியாளர் கணக்குகள்</button>':'')+(isVaoUser()?'<button data-a="cfg">⚙ Supabase அமைப்பு</button>':'')+'<button data-a="out">↩ வெளியேறு</button>';
   $('header.top').appendChild(m);
   var close=function(){m.remove();document.removeEventListener('click',close);};
   setTimeout(function(){document.addEventListener('click',close);},0);
