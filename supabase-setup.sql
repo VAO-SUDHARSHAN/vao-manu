@@ -308,3 +308,14 @@ drop trigger if exists trg_petition_no on public.petitions;
 create trigger trg_petition_no before insert or update of petition_no, petition_year, petition_vcode on public.petitions
   for each row execute function public.assign_petition_no();
 create unique index if not exists petitions_year_vcode_no on public.petitions (petition_year, petition_vcode, petition_no);
+
+-- ===== v1.10: நாள் இல்லாத பணிகள், தள்ளிவைப்பு எண்ணிக்கை =====
+alter table public.calendar_events alter column event_date drop not null;
+alter table public.calendar_events add column if not exists moved_count int not null default 0;
+
+-- ===== v1.10: "நீக்கியவை" (30 நாள் மீட்பு) =====
+alter table public.petitions add column if not exists deleted_at timestamptz;
+alter table public.petitions add column if not exists deleted_by_name text;
+drop policy if exists "petitions read" on public.petitions;
+create policy "petitions read" on public.petitions for select to authenticated
+  using (public.is_vao() or (registered_by = auth.uid() and deleted_at is null));

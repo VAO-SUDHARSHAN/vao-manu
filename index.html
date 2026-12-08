@@ -150,6 +150,25 @@ header.top.hometop{display:block}.hrow{display:flex;align-items:center;gap:10px}
 .gonote{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px}
 .pk{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;margin-top:6px;font-size:13px}.pk .pkn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk small{color:var(--t3)}.pk button{border:0;background:#fdecec;color:var(--red);border-radius:8px;width:28px;height:28px;font-weight:800;cursor:pointer}
 .dhint{font-size:12px;color:var(--t2);margin-top:6px}
+.ckrow{display:flex;gap:8px;align-items:center;margin:12px 0 2px;font-size:14px;color:var(--n);font-weight:600}.ckrow input{width:20px;height:20px;accent-color:var(--p)}
+.todocard .th{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.todocard .th b{font-size:16px;color:var(--n)}
+.tcnt{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}.tcnt span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--bg);color:var(--t2)}.tcnt .od{background:#fdecec;color:var(--red)}.tcnt .td{background:#dff1e2;color:#0f6b2b}
+.ti{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-top:1px solid var(--bd)}.ti:first-of-type{border-top:0}
+.tck{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--p);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px;margin-top:1px}.ti.done .tck{background:var(--p)}.ti.done .tt{text-decoration:line-through;color:var(--t3)}
+.ti .tm{flex:1;min-width:0;cursor:pointer}.ti .tt{font-weight:700;color:var(--n);font-size:15px;overflow-wrap:anywhere}.ti .ts{font-size:12px;color:var(--t2);margin-top:2px;overflow-wrap:anywhere}.ti .ts .late{color:var(--red);font-weight:700}
+.tmore{flex:none;border:0;background:var(--bg);border-radius:10px;padding:6px 10px;font-weight:800;color:var(--n);cursor:pointer}
+.tsec{margin-top:14px}.tsec h3{font-size:14px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}.tsec.od h3{color:var(--red)}.tsec.td h3{color:#0f6b2b}.tsec.up h3{color:var(--n)}.tsec.nd h3{color:#8a5a00}.tsec.dn h3{color:var(--t3)}
+.tadd{display:flex;gap:8px}.tadd input{flex:1;min-width:0}
+.tchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tchips .chip{font-size:13px}
+.psheet button{display:block;width:100%;text-align:left;margin-top:8px}
+.moved{color:#8a5a00}
+.pickrow{display:flex;gap:8px}.pickrow .drop{flex:1;min-width:0;margin:0}.drop.cam{flex:0 0 38%;background:#eef7ef;border-color:#9fd3a8;color:#0f6b2b;font-weight:700}
+.delbtn{display:block;margin:6px auto 24px;background:none;border:1px solid #f0c4c4;color:var(--red);border-radius:12px;padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.trd{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--bg);color:var(--t2);height:fit-content}.trd.soon{background:#fdecec;color:var(--red)}
+.hbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.hbig.one{grid-template-columns:minmax(0,1fr)}
+.hbtn{display:flex;align-items:center;gap:10px;min-width:0;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;padding:10px 12px;text-align:left;cursor:pointer}.hbtn:active{background:rgba(255,255,255,.28)}
+.hbtn i{font-style:normal;font-size:28px;line-height:1;flex:none}.hbtn span{min-width:0;display:flex;flex-direction:column}.hbtn b{font-size:14.5px;font-weight:800}.hbtn small{font-size:10.5px;opacity:.85;line-height:1.3;overflow-wrap:anywhere}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.tbox{aspect-ratio:1/1;border-radius:18px;border:1px solid var(--bd);background:#f3faf4;color:var(--n);font-family:inherit;font-size:13px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px;text-align:center;cursor:pointer;min-width:0;overflow-wrap:anywhere}.tbox i{font-style:normal;font-size:34px;line-height:1}.tbox:active{background:#dff1e2}
 </style>
 </head>
 <body>
@@ -228,10 +247,12 @@ function calcIcon(dark){var b=dark?'#0b2d6b':'#fff',sc=dark?'#dff1e2':'#0f6b2b',
   return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1em;height:1em;vertical-align:-0.15em"><rect x="4" y="1.5" width="16" height="21" rx="3.2" fill="'+b+'"/><rect x="6.4" y="4" width="11.2" height="4.6" rx="1.2" fill="'+sc+'"/>'+
   [[7,11],[10.6,11],[14.2,11],[7,14.6],[10.6,14.6],[7,18.2],[10.6,18.2]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="2.8" height="2.6" rx=".8" fill="'+k+'"/>';}).join('')+
   '<rect x="14.2" y="14.6" width="2.8" height="6.2" rx=".9" fill="'+(dark?'#3fb34f':'#3fb34f')+'"/></svg>';}
-function pickList(input,listEl,arr,after){
+function camName(f){var d=new Date(),z=function(n){return (n<10?'0':'')+n;};return new File([f],'புகைப்படம்_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+'.jpg',{type:f.type||'image/jpeg'});}
+function pickList(input,listEl,arr,after,cam){
   var draw=function(){listEl.innerHTML=arr.length?arr.map(function(f,i){return '<div class="pk"><span>'+(/^image\//.test(f.type)?'🖼':/pdf$/.test(f.type)?'📄':'📎')+'</span><span class="pkn">'+esc(f.name)+'</span><small>'+fsize(f.size)+'</small><button type="button" data-rm="'+i+'" aria-label="நீக்கு">✕</button></div>';}).join('')+'<div class="muted" style="font-size:12px">'+arr.length+' கோப்பு · மேலும் சேர்க்க மீண்டும் தொடவும்</div>':'';
     Array.prototype.forEach.call(listEl.querySelectorAll('[data-rm]'),function(b){b.onclick=function(){arr.splice(+b.dataset.rm,1);draw();if(after)after();};});};
   input.onchange=function(){Array.prototype.forEach.call(input.files,function(f){if(!arr.some(function(x){return x.name===f.name&&x.size===f.size;}))arr.push(f);});input.value='';draw();if(after)after();};
+  if(cam)cam.onchange=function(){Array.prototype.forEach.call(cam.files,function(f){arr.push(camName(f));});cam.value='';draw();if(after)after();};
   draw();
 }
 function brandHtml(sub){return '<div class="brand"><div class="logo">'+logoSvg()+'</div><h2><span style="color:var(--n)">Smart</span> <span style="color:var(--p)">VAO</span></h2><p class="tag">WORK MANAGEMENT</p>'+(sub?'<p class="muted" style="margin-top:10px">'+sub+'</p>':'')+'</div>';}
@@ -336,9 +357,10 @@ function drawProfile(hasVao){
 }
 
 /* ---------- data ---------- */
+var trash=[],TRASH_DAYS=30;
 function loadPetitions(){
   return sb.from('petitions').select('*').order('id',{ascending:false}).then(function(r){
-    if(r.error)throw r.error;petitions=r.data||[];loaded=true;
+    if(r.error)throw r.error;var all=r.data||[];petitions=all.filter(function(x){return !x.deleted_at;});trash=all.filter(function(x){return !!x.deleted_at;});loaded=true;if(isVaoUser())purgeTrash();
   });
 }
 function startApp(){
@@ -356,6 +378,8 @@ function route(){
   if(h==='assistant-new')return isVaoUser()?renderAssistantForm():renderHome();
   if(h==='event-new')return renderEventForm(null,q);
   if(h==='docs')return isVaoUser()?renderDocs(null):renderHome();
+  if(h==='todo')return renderTodo();
+  if(h==='trash')return isVaoUser()?renderTrash():renderHome();
   if(h==='accounts')return isVaoUser()?renderAccounts():renderHome();
   var am=h.match(/^account\/(.+)$/);if(am)return isVaoUser()?renderAccount(decodeURIComponent(am[1])):renderHome();
   var dm=h.match(/^docs\/(\d+)$/);if(dm)return isVaoUser()?renderDocs(+dm[1]):renderHome();
@@ -418,10 +442,10 @@ function itemHtml(p){
 function renderHome(){
   var c=counts();
   var greet=profile?esc(profile.full_name)+' <small>'+esc(profile.role)+'</small>':'';
-  app.innerHTML='<div class="wrap"><header class="top hometop"><div class="hrow"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></div><div class="clockrow"><span class="clk" id="clk"></span><span class="cdate" id="cdate"></span></div>'+
+  app.innerHTML='<div class="wrap"><header class="top hometop"><div class="hrow"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" data-tool="tools" aria-label="கருவிகள்" title="கருவிகள்">'+appsIcon()+'</button><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></div><div class="clockrow"><span class="clk" id="clk"></span><span class="cdate" id="cdate"></span></div>'+
   '<div class="hchips">'+VILLAGES.map(function(v,i){return '<button class="hchip vil" data-vil="'+i+'">📍 '+esc(v)+'</button>';}).join('')+'</div>'+
-  '<div class="htools'+(isVaoUser()?'':' t3')+'"><button class="htool" data-tool="calc"><i>'+calcIcon()+'</i>கால்குலேட்டர்</button><button class="htool" data-tool="land"><i>📐</i>நில அளவை<br>மாற்றி</button><button class="htool" data-tool="comp"><i>🧭</i>திசைகாட்டி</button>'+(isVaoUser()?'<button class="htool" data-tool="acc"><i>📒</i>VAO<br>கணக்குகள்</button>':'')+'</div></header>'+
-  '<div class="pad"><div id="rembox"></div><div class="card calcard" id="cal"></div>'+(isVaoUser()?'<button class="doctile" id="docs">🗂<span><b>என் கோப்புகள்</b><small id="doccount">கோப்புச் சேமிப்பு இடம்</small></span><span class="arrow">›</span></button>':'')+'<div class="stats">'+
+  (isVaoUser()?'<div class="hbig one"><button class="hbtn" data-tool="acc"><i>📒</i><span><b>கிராமக் கணக்குகள்</b><small>24 வகை · விளக்கம் · கோப்புகள்</small></span></button></div>':'')+'</header>'+
+  '<div class="pad"><div id="rembox"></div><div class="card todocard" id="todocard"></div><div class="card calcard" id="cal"></div>'+(isVaoUser()?'<button class="doctile" id="docs">🗂<span><b>என் கோப்புகள்</b><small id="doccount">கோப்புச் சேமிப்பு இடம்</small></span><span class="arrow">›</span></button>':'')+'<div class="stats">'+
   '<button class="stat'+(filter==='pending'?' sel':'')+'" data-f="pending"><span>நிலுவையில்</span><b>'+c.pending+'</b></button>'+
   '<button class="stat s-warn'+(filter==='today'?' sel':'')+'" data-f="today"><span>இன்று முடிக்க</span><b>'+c.today+'</b></button>'+
   '<button class="stat s-red'+(filter==='late'?' sel':'')+'" data-f="late"><span>தாமதம்</span><b>'+c.late+'</b></button>'+
@@ -432,7 +456,7 @@ function renderHome(){
   '<div id="list"></div></div><button class="fab" id="fab">＋ புதிய மனு</button></div>';
   drawList();drawCal();startClock();loadEvents();
   Array.prototype.forEach.call(document.querySelectorAll('[data-vil]'),function(b){b.onclick=function(){villageModal(VILLAGES[+b.dataset.vil]);};});
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'),function(b){b.onclick=function(){var t=b.dataset.tool;if(t==='calc')calcModal();if(t==='land')landModal();if(t==='comp')compassModal();if(t==='acc')go('accounts');};});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'),function(b){b.onclick=function(){var t=b.dataset.tool;if(t==='tools')toolsSheet();if(t==='acc')go('accounts');};});
   var dtl=$('#docs');if(dtl){dtl.onclick=function(){go('docs');};sb.from('vao_documents').select('id').then(function(r){var c=$('#doccount');if(c&&r.data)c.textContent=r.data.length+' கோப்புகள் · folder வசதி';});}
   Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){filter=(filter===b.dataset.f&&filter!=='all')?'all':b.dataset.f;renderHome();};});
   $('#q').oninput=function(){query=this.value.trim();drawList();};
@@ -451,13 +475,14 @@ function drawList(){
 function openMenu(){
   var old=$('.menu');if(old){old.remove();return;}
   var m=document.createElement('div');m.className='menu';
-  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button><button data-a="asst">👥 உதவியாளர் கணக்குகள்</button>':'')+(isVaoUser()?'<button data-a="cfg">⚙ Supabase அமைப்பு</button>':'')+'<button data-a="out">↩ வெளியேறு</button>';
+  m.innerHTML=(isVaoUser()?'<button data-a="csv">📄 Excel-க்கு பதிவிறக்கு (CSV)</button><button data-a="asst">👥 உதவியாளர் கணக்குகள்</button><button data-a="trash">🗑 நீக்கியவை'+(trash.length?' ('+trash.length+')':'')+'</button>':'')+(isVaoUser()?'<button data-a="cfg">⚙ Supabase அமைப்பு</button>':'')+'<button data-a="out">↩ வெளியேறு</button>';
   $('header.top').appendChild(m);
   var close=function(){m.remove();document.removeEventListener('click',close);};
   setTimeout(function(){document.addEventListener('click',close);},0);
   m.onclick=function(ev){var a=ev.target.dataset.a;if(!a)return;close();
     if(a==='csv')exportCsv();
     if(a==='asst')go('assistants');
+    if(a==='trash')go('trash');
     if(a==='out'){sb.auth.signOut().then(function(){user=null;profile=null;location.hash='';renderLogin();});}
     if(a==='cfg'){if(confirm('Supabase அமைப்பை மாற்றினால் மீண்டும் login செய்ய வேண்டும். தொடரவா?')){sb.auth.signOut().finally(function(){renderSetup();});}}
   };
@@ -499,14 +524,14 @@ function renderForm(id){
   '<div class="g2"><div><label class="l">மனு அளிக்கப்பட்ட தேதி</label><input class="f" id="f_sub" type="date" value="'+esc(v.submitted_date)+'"></div><div><label class="l">நம்மிடம் மனு வந்த தேதி <span class="req">*</span></label><input class="f" id="f_recv" type="date" value="'+esc(v.received_date)+'"></div></div>'+
   '<label class="l">முடிக்க வேண்டிய தேதி (விருப்பம்)</label><input class="f" id="f_due" type="date" value="'+esc(v.due_date)+'">'+
   (p?'':'<label class="l">பதிவு செய்தவர்</label><div class="f" style="display:flex;align-items:center;background:var(--bg)">👤 '+esc(profile.role)+' — '+esc(profile.full_name)+'</div>'+
-  '<label class="l">மனு நகல் / புகைப்படம் (விருப்பம்)</label><label class="drop" for="f_files">📎 கோப்புகள் / புகைப்படங்கள் இணைக்க (பல)<input type="file" id="f_files" multiple accept="image/*,application/pdf" style="display:none"></label><div id="fsel" class="muted" style="margin-top:6px"></div>')+
+  '<label class="l">மனு நகல் / புகைப்படம் (விருப்பம்)</label><div class="pickrow"><label class="drop" for="f_files">📎 கோப்புகள் இணைக்க (பல)<input type="file" id="f_files" multiple accept="image/*,application/pdf" style="display:none"></label><label class="drop cam" for="f_cam">📷 புகைப்படம் எடு<input type="file" id="f_cam" accept="image/*" capture="environment" style="display:none"></label></div><div id="fsel" class="muted" style="margin-top:6px"></div>')+
   '<div class="err" id="ferr"></div><button class="btn pri blk" id="fsave" style="margin-top:16px">'+(p?'மாற்றங்களைச் சேமி':'சேமி')+'</button></div></div></div>';
   $('#bk').onclick=function(){goBack();};
   $('#f_type').onchange=function(){$('#otherWrap').style.display=this.value==='மற்றவை'?'block':'none';};
   Array.prototype.forEach.call(document.querySelectorAll('#f_vil .segb'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#f_vil .segb'),function(x){x.classList.remove('on');});b.classList.add('on');$('#ferr').textContent='';};});
   $('#f_src').onchange=function(){var sd=SRC_DETAIL.indexOf(this.value)>=0;$('#srcWrap').style.display=sd?'block':'none';$('#srcLbl').textContent=this.value;$('#ferr').textContent='';};
   $('#f_phone').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10);};
-  var fi=$('#f_files'),pend=[];if(fi)pickList(fi,$('#fsel'),pend);
+  var fi=$('#f_files'),pend=[];if(fi)pickList(fi,$('#fsel'),pend,null,$('#f_cam'));
   Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.addEventListener('input',function(){$('#ferr').textContent='';});});
   $('#fsave').onclick=function(){
     var d={
@@ -673,7 +698,7 @@ function renderDetail(id){
   }
   var s=state(p),pl=PILL[s],isVao=profile&&profile.role==='VAO';
   var tel=p.phone?'<a href="tel:'+esc(p.phone)+'" style="color:var(--p)">📞 '+esc(p.phone)+'</a>':'-';
-  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>மனு எண் '+pno(p)+'</h1>'+(isVao?'<button class="ib" id="del" aria-label="நீக்கு">🗑</button>':'')+'</header><div class="pad">'+
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>மனு எண் '+pno(p)+'</h1></header><div class="pad">'+
   '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div style="font-size:17px;font-weight:600">'+esc(p.petitioner_name)+'</div><span class="pill '+pl[0]+'">'+pl[1]+'</span></div>'+
   '<div class="muted" style="margin-bottom:10px">'+esc(typeLabel(p))+'</div>'+
   '<dl class="kv"><dt>கிராமம்</dt><dd>'+(esc(p.village)||'-')+'</dd><dt>மனு கொடுத்த இடம்</dt><dd>'+(p.source?esc(p.source)+(p.source_detail?' — '+esc(p.source_detail):''):'-')+'</dd><dt>உறவினர்</dt><dd>'+(p.relative_name?esc(p.relation||'')+' '+esc(p.relative_name):'-')+'</dd>'+
@@ -690,7 +715,8 @@ function renderDetail(id){
   (s==='done'?'':'<div style="display:flex;gap:8px;margin-top:8px"><textarea class="f" id="nt" placeholder="'+(isVao?'இன்று செய்த பணி பற்றிய குறிப்பு…':'VAO-க்கான குறிப்பு…')+'" style="min-height:46px"></textarea><button class="btn pri" id="nadd" style="flex:none">சேர்</button></div><div class="err" id="nerr"></div>')+'</div>'+
   (isVao?'':(s==='done'?'':'<button class="btn blk" id="sendrem" style="margin-bottom:12px;color:#8a5a00;border-color:#e0a935;background:#fff7e6">🔔 VAO-க்கு நினைவூட்டல் அனுப்பு</button>'))+
   '<button class="btn blk" id="addev" style="margin-bottom:12px;color:var(--p);border-color:var(--p)">📅 இந்த மனுவுக்கு சந்திப்பு / பணி சேர்</button><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="sec" style="margin:0">கோப்புகள்</h2><button class="btn sm" id="zipall" style="display:none">⬇ அனைத்தும் (ZIP)</button></div><div class="files" id="files" style="margin-top:10px"><span class="spin" style="color:var(--t3)"></span></div>'+
-  '<label class="drop" style="margin-top:10px" for="up">⬆ கோப்பு / புகைப்படம் பதிவேற்று<input type="file" id="up" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none"></label><div class="dhint">பல கோப்புகளை ஒரே நேரத்தில் தேர்வு செய்யலாம் (நீண்ட நேரம் அழுத்தித் தேர்வு செய்யவும்).</div><div id="upst" class="muted" style="margin-top:6px"></div></div>'+
+  '<div class="pickrow" style="margin-top:10px"><label class="drop" for="up">⬆ கோப்புகள் பதிவேற்று<input type="file" id="up" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none"></label><label class="drop cam" for="upcam">📷 புகைப்படம் எடு<input type="file" id="upcam" accept="image/*" capture="environment" style="display:none"></label></div><div class="dhint">பல கோப்புகளை ஒரே நேரத்தில் தேர்வு செய்யலாம் (நீண்ட நேரம் அழுத்தித் தேர்வு செய்யவும்).</div><div id="upst" class="muted" style="margin-top:6px"></div></div>'+
+  (isVao?'<button class="delbtn" id="del">🗑 இந்த மனுவை நீக்கு</button>':'')+
   '</div></div>';
   $('#bk').onclick=function(){goBack();};
   var edt=$('#edt');if(edt)edt.onclick=function(){go('edit/'+p.id);};
@@ -707,12 +733,9 @@ function renderDetail(id){
       p.status='நிலுவை';p.completed_at=null;p.completion_note=null;p.completed_by_name=null;return addNote(p.id,'மனு மீண்டும் திறக்கப்பட்டது');}).then(function(){renderDetail(p.id);}).catch(function(e){toast(errMsg(e));});
   };
   var del=$('#del');if(del)del.onclick=function(){
-    if(!confirm('மனு '+pno(p)+' நிரந்தரமாக நீக்கப்படும். குறிப்புகள், கோப்புகளும் நீங்கும். உறுதியா?'))return;
-    sb.from('petition_files').select('storage_path').eq('petition_id',p.id).then(function(r){
-      var paths=(r.data||[]).map(function(x){return x.storage_path;});
-      return paths.length?sb.storage.from(BUCKET).remove(paths):null;
-    }).then(function(){return sb.from('petitions').delete().eq('id',p.id);}).then(function(r){if(r&&r.error)throw r.error;
-      petitions=petitions.filter(function(x){return x.id!==p.id;});toast('மனு நீக்கப்பட்டது');location.replace('#home');
+    if(!confirm('மனு '+pno(p)+' "நீக்கியவை" பகுதிக்குச் செல்லும். '+TRASH_DAYS+' நாட்களுக்குள் மீட்டெடுக்கலாம். நீக்கவா?'))return;
+    sb.from('petitions').update({deleted_at:new Date().toISOString(),deleted_by_name:profile.full_name}).eq('id',p.id).then(function(r){if(r&&r.error)throw r.error;
+      petitions=petitions.filter(function(x){return x.id!==p.id;});p.deleted_at=new Date().toISOString();p.deleted_by_name=profile.full_name;trash.unshift(p);toast('நீக்கியவை பகுதிக்கு மாற்றப்பட்டது');location.replace('#home');
     }).catch(function(e){toast(errMsg(e));});
   };
   var nadd=$('#nadd');if(nadd)nadd.onclick=function(){
@@ -720,6 +743,7 @@ function renderDetail(id){
     nadd.disabled=true;addNote(p.id,t).then(function(){$('#nt').value='';$('#nerr').textContent='';nadd.disabled=false;loadNotes(p.id);}).catch(function(e){nadd.disabled=false;$('#nerr').textContent=errMsg(e);});
   };
   var nt=$('#nt');if(nt)nt.oninput=function(){$('#nerr').textContent='';};
+  var upcam=$('#upcam');if(upcam)upcam.onchange=function(){var fs=Array.prototype.slice.call(this.files).map(camName);if(!fs.length)return;var st=$('#upst'),inp=this;st.innerHTML='<span class="spin"></span> பதிவேற்றுகிறது…';uploadMany(p.id,fs,'ஆவணம்').then(function(){st.textContent='';inp.value='';loadFiles(p.id);});};
   $('#up').onchange=function(){
     var fs=Array.prototype.slice.call(this.files);if(!fs.length)return;
     var st=$('#upst');st.innerHTML='<span class="spin"></span> பதிவேற்றுகிறது…';
@@ -727,6 +751,31 @@ function renderDetail(id){
     uploadMany(p.id,fs,'ஆவணம்').then(function(){st.textContent='';inp.value='';loadFiles(p.id);});
   };
   loadNotes(p.id);loadFiles(p.id);
+}
+function hardDelete(p){
+  return sb.from('petition_files').select('storage_path').eq('petition_id',p.id).then(function(r){
+    var paths=(r.data||[]).map(function(x){return x.storage_path;});return paths.length?sb.storage.from(BUCKET).remove(paths):null;
+  }).then(function(){return sb.from('petitions').delete().eq('id',p.id);}).then(function(r){if(r&&r.error)throw r.error;trash=trash.filter(function(x){return x.id!==p.id;});});
+}
+function daysLeft(p){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-new Date(p.deleted_at).getTime())/86400000));}
+var purging=false;
+function purgeTrash(){if(purging)return;var old=trash.filter(function(p){return daysLeft(p)<=0;});if(!old.length)return;purging=true;
+  old.reduce(function(c,p){return c.then(function(){return hardDelete(p);});},Promise.resolve()).catch(function(){}).then(function(){purging=false;});}
+function renderTrash(){
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>🗑 நீக்கியவை</h1></header><div class="pad">'+
+  '<p class="muted" style="margin-top:0">நீக்கிய மனுக்கள் இங்கே '+TRASH_DAYS+' நாட்கள் இருக்கும். அதற்குள் மீட்டெடுக்கலாம்; பின்னர் தானாக நிரந்தரமாக நீங்கும்.</p><div id="trl"></div></div></div>';
+  $('#bk').onclick=function(){goBack();};
+  var draw=function(){var el=$('#trl');if(!el)return;
+    if(!trash.length){el.innerHTML='<div class="empty">நீக்கிய மனு எதுவும் இல்லை</div>';return;}
+    el.innerHTML=trash.map(function(p){var dl=daysLeft(p);return '<div class="card trc"><div style="display:flex;justify-content:space-between;gap:8px"><div><b class="pno">'+pno(p)+'</b> <b>'+esc(p.petitioner_name)+'</b><div class="muted">'+esc(typeLabel(p))+'</div></div><span class="trd'+(dl<=5?' soon':'')+'">'+dl+' நாள்</span></div>'+
+      '<div class="muted" style="font-size:12px;margin-top:4px">நீக்கியவர்: '+esc(p.deleted_by_name||'-')+' · '+fdt(p.deleted_at)+'</div>'+
+      '<div class="acts" style="margin-top:10px"><button class="btn ok" data-rs="'+p.id+'">↺ மீட்டெடு</button><button class="btn dng" data-hd="'+p.id+'">நிரந்தரமாக நீக்கு</button></div></div>';}).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('[data-rs]'),function(b){b.onclick=function(){var p=trash.filter(function(x){return x.id===+b.dataset.rs;})[0];if(!p)return;b.disabled=true;
+      sb.from('petitions').update({deleted_at:null,deleted_by_name:null}).eq('id',p.id).then(function(r){if(r.error)throw r.error;trash=trash.filter(function(x){return x.id!==p.id;});p.deleted_at=null;petitions.unshift(p);toast('மனு '+pno(p)+' மீட்டெடுக்கப்பட்டது');draw();}).catch(function(e){b.disabled=false;toast(errMsg(e));});};});
+    Array.prototype.forEach.call(el.querySelectorAll('[data-hd]'),function(b){b.onclick=function(){var p=trash.filter(function(x){return x.id===+b.dataset.hd;})[0];if(!p)return;
+      if(!confirm('மனு '+pno(p)+' நிரந்தரமாக நீக்கப்படும். குறிப்புகள், கோப்புகளும் நீங்கும்; மீட்க முடியாது. உறுதியா?'))return;b.disabled=true;
+      hardDelete(p).then(function(){toast('நிரந்தரமாக நீக்கப்பட்டது');draw();}).catch(function(e){b.disabled=false;toast(errMsg(e));});};});};
+  draw();
 }
 function remModal(p){
   var m=modal('<h3>🔔 VAO-க்கு நினைவூட்டல்</h3><p class="muted" style="margin:0 0 6px">மனு '+esc(pno(p))+' — '+esc(p.petitioner_name)+'</p>'+
@@ -774,8 +823,8 @@ function startClock(){
   f();window.__clk=setInterval(f,20000);
 }
 function loadEvents(){
-  return sb.from('calendar_events').select('*').gte('event_date',addDays(todayStr(),-120)).order('event_date',{ascending:true}).then(function(r){
-    if(r.error)throw r.error;events=r.data||[];drawCal();drawRemBox();syncReminders();
+  return sb.from('calendar_events').select('*').or('event_date.gte.'+addDays(todayStr(),-120)+',event_date.is.null').order('event_date',{ascending:true}).then(function(r){
+    if(r.error)throw r.error;events=r.data||[];drawCal();drawRemBox();drawTodoCard();if(typeof window.__todoRefresh==='function')window.__todoRefresh();syncReminders();
   }).catch(function(e){var c=$('#cal');if(c)c.insertAdjacentHTML('beforeend','<div class="err">'+esc(errMsg(e))+'</div>');});
 }
 function drawRemBox(){
@@ -821,27 +870,29 @@ function remLabel(v){for(var i=0;i<REMINDS.length;i++)if(REMINDS[i][0]===v)retur
 function eventModal(id){
   var e=null;events.forEach(function(x){if(x.id===id)e=x;});if(!e)return;
   var mine=!!(user&&e.owner_id===user.id),can=mine||isVaoUser();
-  var m=modal('<h3>'+esc(e.title)+'</h3><p class="muted">'+esc(e.kind)+' · '+fd(e.event_date)+(e.event_time?' · '+fmtTimePlain(e.event_time):'')+(!mine?' · 👤 '+esc(e.owner_name||''):'')+'</p>'+
+  var m=modal('<h3>'+esc(e.title)+'</h3><p class="muted">'+esc(evKindLabel(e))+' · '+(e.event_date?fd(e.event_date):'நாள் குறிப்பிடவில்லை')+(e.event_time&&e.event_date?' · '+fmtTimePlain(e.event_time):'')+(!mine?' · 👤 '+esc(e.owner_name||''):'')+'</p>'+
    '<dl class="kv" style="margin-top:8px">'+(e.person_name?'<dt>யாருடன்</dt><dd>'+esc(e.person_name)+'</dd>':'')+(e.person_phone?'<dt>தொலைபேசி</dt><dd><a href="tel:'+esc(e.person_phone)+'" style="color:var(--p)">📞 '+esc(e.person_phone)+'</a></dd>':'')+(e.petition_id?'<dt>மனு</dt><dd><a href="#p/'+e.petition_id+'" id="evp" style="color:var(--p)">#'+e.petition_id+' திற</a></dd>':'')+'<dt>நினைவூட்டல்</dt><dd>'+remLabel(e.remind_minutes)+'</dd>'+(e.note?'<dt>குறிப்பு</dt><dd style="white-space:pre-wrap">'+esc(e.note)+'</dd>':'')+'</dl>'+
-   (can?'<div class="acts" style="margin-top:14px"><button class="btn" id="eve">✎ திருத்து</button><button class="btn dng" id="evx">🗑 நீக்கு</button></div><button class="btn '+(e.done?'':'ok ')+'blk" id="evd" style="margin-top:10px">'+(e.done?'↺ மீண்டும் நிலுவைக்கு':'✓ முடிந்தது')+'</button>':'')+
+   (can?'<div class="acts" style="margin-top:14px"><button class="btn" id="eve">✎ திருத்து</button><button class="btn dng" id="evx">🗑 நீக்கு</button></div>'+(e.done?'':'<button class="btn blk" id="evpp" style="margin-top:10px">⏭ தள்ளி வை</button>')+'<button class="btn '+(e.done?'':'ok ')+'blk" id="evd" style="margin-top:10px">'+(e.done?'↺ மீண்டும் நிலுவைக்கு':'✓ முடிந்தது')+'</button>':'')+
    '<button class="btn blk" id="evc" style="margin-top:10px">மூடு</button>');
   $('#evc',m).onclick=function(){m.remove();};
   var evp=$('#evp',m);if(evp)evp.onclick=function(){m.remove();};
   if(!can)return;
   $('#eve',m).onclick=function(){m.remove();go('event-edit/'+e.id);};
+  var evpp=$('#evpp',m);if(evpp)evpp.onclick=function(){m.remove();postponeSheet(e);};
   $('#evx',m).onclick=function(){if(!confirm('இந்தப் பணியை நீக்கவா?'))return;sb.from('calendar_events').delete().eq('id',e.id).then(function(r){if(r.error)throw r.error;m.remove();toast('நீக்கப்பட்டது');loadEvents();}).catch(function(x){toast(errMsg(x));});};
   $('#evd',m).onclick=function(){sb.from('calendar_events').update({done:!e.done}).eq('id',e.id).then(function(r){if(r.error)throw r.error;m.remove();loadEvents();}).catch(function(x){toast(errMsg(x));});};
 }
 function renderEventForm(id,q){
   var e=null;if(id){events.forEach(function(x){if(x.id===id)e=x;});if(!e){toast('பணி கிடைக்கவில்லை');return go('home');}}
   var pp=q.p?findP(+q.p):null;
-  var v=e||{kind:pp?'சந்திப்பு':'பணி',title:pp?pp.petitioner_name+' — '+pp.petition_type:'',event_date:q.d||todayStr(),event_time:'',person_name:pp?pp.petitioner_name:'',person_phone:pp?pp.phone:'',petition_id:pp?pp.id:null,remind_minutes:30,note:''};
+  var v=e||{kind:pp?'சந்திப்பு':'பணி',title:pp?pp.petitioner_name+' — '+pp.petition_type:'',event_date:q.nod?null:(q.d||todayStr()),event_time:'',person_name:pp?pp.petitioner_name:'',person_phone:pp?pp.phone:'',petition_id:pp?pp.id:null,remind_minutes:30,note:''};
   var popts='<option value="">— இல்லை —</option>'+sortList(petitions.slice()).map(function(p){return '<option value="'+p.id+'"'+(p.id===v.petition_id?' selected':'')+'>'+pno(p)+' '+esc(p.petitioner_name)+' — '+esc(p.petition_type)+'</option>';}).join('');
   app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>'+(e?'பணி / சந்திப்பு திருத்து':'புதிய பணி / சந்திப்பு')+'</h1></header><div class="pad"><div class="card">'+
   '<label class="l">வகை</label><div class="chips2" id="e_kind">'+(EV_KINDS.indexOf(v.kind)<0?EV_KINDS.concat([v.kind]):EV_KINDS).map(function(k){return '<button type="button" class="chip'+(k===v.kind?' sel':'')+'" data-v="'+esc(k)+'">'+esc(k)+'</button>';}).join('')+'</div>'+
   '<div id="e_kdw" style="display:'+(v.kind==='மற்றவை'?'block':'none')+'"><label class="l">மற்றவை — என்ன? <span class="req">*</span></label><input class="f" id="e_kd" maxlength="60" placeholder="எ.கா. சான்றிதழ் சரிபார்ப்பு" value="'+esc(v.kind_detail||'')+'"></div>'+
   '<label class="l">தலைப்பு <span class="req">*</span></label><input class="f" id="e_title" value="'+esc(v.title)+'">'+
-  '<div class="g2"><div><label class="l">தேதி <span class="req">*</span></label><input class="f" id="e_date" type="date" value="'+esc(v.event_date)+'"></div><div><label class="l">நேரம்</label><input class="f" id="e_time" type="time" value="'+esc(String(v.event_time||'').slice(0,5))+'"></div></div>'+
+  '<label class="ckrow"><input type="checkbox" id="e_nod"'+(v.event_date?'':' checked')+'> 📌 நாள் குறிப்பிடாமல் வை (பின்னர் முடிவு செய்யலாம்)</label>'+
+  '<div class="g2" id="e_dtw"><div><label class="l">தேதி</label><input class="f" id="e_date" type="date" value="'+esc(v.event_date||todayStr())+'"></div><div><label class="l">நேரம்</label><input class="f" id="e_time" type="time" value="'+esc(String(v.event_time||'').slice(0,5))+'"></div></div>'+
   '<div class="g2"><div><label class="l">யாருடன் (பெயர்)</label><input class="f" id="e_pn" value="'+esc(v.person_name)+'"></div><div><label class="l">தொலைபேசி</label><input class="f" id="e_pp" type="tel" inputmode="numeric" maxlength="10" value="'+esc(v.person_phone)+'"></div></div>'+
   '<label class="l">தொடர்புடைய மனு (விருப்பம்)</label><select class="f" id="e_pet">'+popts+'</select>'+
   '<label class="l">நினைவூட்டல்</label><div class="chips2" id="e_rem">'+REMINDS.map(function(r){return '<button type="button" class="chip'+(r[0]===v.remind_minutes?' sel':'')+'" data-v="'+(r[0]==null?'':r[0])+'">'+r[1]+'</button>';}).join('')+'</div>'+
@@ -851,19 +902,21 @@ function renderEventForm(id,q){
   $('#bk').onclick=function(){goBack();};
   var chipsel=function(sel){Array.prototype.forEach.call(document.querySelectorAll(sel+' .chip'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll(sel+' .chip'),function(x){x.classList.remove('sel');});b.classList.add('sel');};});};
   chipsel('#e_kind');chipsel('#e_rem');
+  var nod=$('#e_nod'),syncNod=function(){$('#e_dtw').style.display=nod.checked?'none':'';var rw=$('#e_rem');if(rw)rw.style.opacity=nod.checked?'.4':'';};nod.onchange=syncNod;syncNod();
   Array.prototype.forEach.call(document.querySelectorAll('#e_kind .chip'),function(b){b.addEventListener('click',function(){$('#e_kdw').style.display=b.dataset.v==='மற்றவை'?'block':'none';$('#eerr').textContent='';});});
   $('#e_pp').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10);};
   $('#e_title').oninput=function(){$('#eerr').textContent='';};
   $('#esave').onclick=function(){
     var k=$('#e_kind .chip.sel'),r=$('#e_rem .chip.sel');
-    var d={kind:k?k.dataset.v:'பணி',title:$('#e_title').value.trim(),event_date:$('#e_date').value,event_time:$('#e_time').value||null,person_name:$('#e_pn').value.trim()||null,person_phone:$('#e_pp').value.trim()||null,petition_id:$('#e_pet').value?+$('#e_pet').value:null,remind_minutes:(r&&r.dataset.v!=='')?+r.dataset.v:null,note:$('#e_note').value.trim()||null};
+    var undated=$('#e_nod').checked;var d={kind:k?k.dataset.v:'பணி',title:$('#e_title').value.trim(),event_date:undated?null:$('#e_date').value,event_time:undated?null:($('#e_time').value||null),person_name:$('#e_pn').value.trim()||null,person_phone:$('#e_pp').value.trim()||null,petition_id:$('#e_pet').value?+$('#e_pet').value:null,remind_minutes:(r&&r.dataset.v!=='')?+r.dataset.v:null,note:$('#e_note').value.trim()||null};
     d.kind_detail=d.kind==='மற்றவை'?$('#e_kd').value.trim():null;
     if(d.kind==='மற்றவை'&&!d.kind_detail){$('#eerr').textContent='"மற்றவை" என்றால் என்ன என்று எழுதவும்';return;}
     if(!d.title){$('#eerr').textContent='தலைப்பை எழுதவும்';return;}
-    if(!d.event_date){$('#eerr').textContent='தேதியைத் தேர்வு செய்யவும்';return;}
+    if(!undated&&!d.event_date){$('#eerr').textContent='தேதியைத் தேர்வு செய்யவும் அல்லது "நாள் குறிப்பிடாமல்" தேர்வு செய்யவும்';return;}
+    if(undated)d.remind_minutes=null;
     var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>';
     var pr;if(e)pr=sb.from('calendar_events').update(d).eq('id',e.id);else{d.owner_id=user.id;d.owner_name=profile.full_name;pr=sb.from('calendar_events').insert(d);}
-    pr.then(function(res){if(res.error)throw res.error;if(d.remind_minutes!=null)askNotifPerm();calSel=d.event_date;calMonth=calSel.slice(0,7);toast('சேமிக்கப்பட்டது');location.replace('#home');}).catch(function(x){b.disabled=false;b.textContent='சேமி';$('#eerr').textContent=errMsg(x);});
+    pr.then(function(res){if(res.error)throw res.error;if(d.remind_minutes!=null)askNotifPerm();if(d.event_date){calSel=d.event_date;calMonth=calSel.slice(0,7);}toast('சேமிக்கப்பட்டது');goBack();}).catch(function(x){b.disabled=false;b.textContent='சேமி';$('#eerr').textContent=errMsg(x);});
   };
 }
 function askNotifPerm(){var P=window.Capacitor&&window.Capacitor.Plugins;if(!isNative()||!P||!P.LocalNotifications)return;P.LocalNotifications.requestPermissions().then(function(){syncReminders();}).catch(function(){});}
@@ -872,7 +925,7 @@ function syncReminders(){
   var LN=P.LocalNotifications,now=Date.now();
   LN.checkPermissions().then(function(st){if(st.display!=='granted')return;
     return LN.getPending().then(function(pd){var ids=(pd.notifications||[]).map(function(n){return {id:n.id};});return ids.length?LN.cancel({notifications:ids}):null;}).then(function(){
-      var list=[];events.forEach(function(e){if(e.done||e.remind_minutes==null)return;var fromA=e.owner_id!==user.id;if(fromA&&!(isVaoUser()&&e.kind===REMIND_KIND))return;
+      var list=[];events.forEach(function(e){if(e.done||e.remind_minutes==null||!e.event_date)return;var fromA=e.owner_id!==user.id;if(fromA&&!(isVaoUser()&&e.kind===REMIND_KIND))return;
         var at=new Date(e.event_date+'T'+(e.event_time?String(e.event_time).slice(0,5):'09:00')+':00');at=new Date(at.getTime()-e.remind_minutes*60000);
         if(at.getTime()<=now)return;
         list.push({id:e.id,title:(fromA?'🔔 '+(e.owner_name||'உதவியாளர்')+': ':'⏰ ')+e.title,body:(e.event_time?fmtTimePlain(e.event_time)+' · ':'')+(fromA&&e.note?e.note:e.kind+(e.person_name?' · '+e.person_name:'')),schedule:{at:at,allowWhileIdle:true}});});
@@ -881,12 +934,91 @@ function syncReminders(){
   }).catch(function(){});
 }
 
+/* ---------- to-do (tasks without a petition) ---------- */
+var TDN=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+function dayLabel(d){if(!d)return 'நாள் இல்லை';var t=todayStr();if(d===t)return 'இன்று';if(d===addDays(t,1))return 'நாளை';if(d===addDays(t,-1))return 'நேற்று';var x=new Date(d+'T00:00:00');return TDN[x.getDay()]+', '+fd(d).slice(0,5);}
+function myTasks(){return events.filter(function(e){return user&&e.owner_id===user.id&&e.kind!==REMIND_KIND;});}
+function taskGroups(){var t=todayStr(),g={od:[],td:[],up:[],nd:[],dn:[]};
+  myTasks().forEach(function(e){if(e.done)g.dn.push(e);else if(!e.event_date)g.nd.push(e);else if(e.event_date<t)g.od.push(e);else if(e.event_date===t)g.td.push(e);else g.up.push(e);});
+  var bt=function(a,b){return (a.event_date||'').localeCompare(b.event_date||'')||String(a.event_time||'99').localeCompare(String(b.event_time||'99'))||a.id-b.id;};
+  g.od.sort(bt);g.td.sort(bt);g.up.sort(bt);g.nd.sort(function(a,b){return b.id-a.id;});g.dn.sort(function(a,b){return b.id-a.id;});return g;}
+function taskRow(e){var t=todayStr(),late=e.event_date&&e.event_date<t&&!e.done;
+  var sub=[e.kind&&e.kind!=='பணி'?esc(evKindLabel(e)):'',e.event_date?'<span class="'+(late?'late':'')+'">📅 '+dayLabel(e.event_date)+(late?' (தாமதம்)':'')+'</span>':'',e.event_time&&e.event_date?'⏰ '+fmtTimePlain(e.event_time):'',e.note?esc(String(e.note).slice(0,60))+(String(e.note).length>60?'…':''):'',e.moved_count?'<span class="moved">↻ '+e.moved_count+' முறை தள்ளி வைக்கப்பட்டது</span>':''].filter(Boolean).join(' · ');
+  return '<div class="ti'+(e.done?' done':'')+'" data-tid="'+e.id+'"><button class="tck" data-tck="'+e.id+'" aria-label="முடிந்தது">'+(e.done?'✓':'')+'</button><div class="tm" data-topen="'+e.id+'"><div class="tt">'+esc(e.title)+'</div>'+(sub?'<div class="ts">'+sub+'</div>':'')+'</div>'+(e.done?'':'<button class="tmore" data-tmore="'+e.id+'" aria-label="தள்ளி வை">⏭</button>')+'</div>';}
+function evById(id){for(var i=0;i<events.length;i++)if(events[i].id===id)return events[i];return null;}
+function bindTasks(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-tck]'),function(b){b.onclick=function(){var e=evById(+b.dataset.tck);if(e)toggleTask(e);};});
+  Array.prototype.forEach.call(root.querySelectorAll('[data-topen]'),function(b){b.onclick=function(){eventModal(+b.dataset.topen);};});
+  Array.prototype.forEach.call(root.querySelectorAll('[data-tmore]'),function(b){b.onclick=function(){var e=evById(+b.dataset.tmore);if(e)postponeSheet(e);};});}
+function toggleTask(e){var nv=!e.done;e.done=nv;drawTodoCard();if(window.__todoRefresh)window.__todoRefresh();
+  sb.from('calendar_events').update({done:nv}).eq('id',e.id).then(function(r){if(r.error)throw r.error;toast(nv?'✓ முடிந்தது':'மீண்டும் நிலுவைக்கு');loadEvents();}).catch(function(x){e.done=!nv;toast(errMsg(x));loadEvents();});}
+function moveTask(e,date){var upd={event_date:date,moved_count:(e.moved_count||0)+1};if(!date){upd.remind_minutes=null;}
+  return sb.from('calendar_events').update(upd).eq('id',e.id).then(function(r){if(r.error)throw r.error;toast(date?'📅 '+dayLabel(date)+'-க்கு மாற்றப்பட்டது':'📌 நாள் குறிப்பிடாமல் வைக்கப்பட்டது');loadEvents();}).catch(function(x){toast(errMsg(x));});}
+function postponeSheet(e){var t=todayStr(),late=!e.event_date||e.event_date<t;
+  var opts=(late?[['today','📅 இன்றைக்கு']]:[]).concat([['tom','⏭ நாளைக்கு'],['d2','⏭ நாளை மறுநாள்'],['wk','🗓 அடுத்த வாரம் (+7 நாள்)'],['pick','📆 வேறு நாள் தேர்வு செய்']]).concat(e.event_date?[['none','📌 நாள் குறிப்பிடாமல் வை']]:[]);
+  var m=modal('<div class="sheet psheet"><h3>⏭ தள்ளி வை</h3><div class="sub">'+esc(e.title)+(e.event_date?' · இப்போது: '+dayLabel(e.event_date):' · நாள் இல்லை')+'</div>'+opts.map(function(o){return '<button class="btn" data-po="'+o[0]+'">'+o[1]+'</button>';}).join('')+
+    '<div id="ppick" style="display:none;margin-top:8px"><input class="f" type="date" id="pdate" value="'+addDays(t,1)+'"><button class="btn pri blk" id="pok" style="margin-top:8px">இந்த நாளுக்கு மாற்று</button></div>'+
+    '<div class="acts" style="margin-top:12px"><button class="btn" data-po="edit">✎ திருத்து</button><button class="btn dng" data-po="del">🗑 நீக்கு</button></div><button class="btn blk" data-po="x" style="margin-top:8px">மூடு</button></div>');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-po]'),function(b){b.onclick=function(){var o=b.dataset.po;
+    if(o==='x'){m.remove();return;}
+    if(o==='pick'){$('#ppick',m).style.display='block';return;}
+    if(o==='edit'){m.remove();go('event-edit/'+e.id);return;}
+    if(o==='del'){if(!confirm('"'+e.title+'" பணியை நீக்கவா?'))return;m.remove();sb.from('calendar_events').delete().eq('id',e.id).then(function(r){if(r.error)throw r.error;toast('நீக்கப்பட்டது');loadEvents();}).catch(function(x){toast(errMsg(x));});return;}
+    var d=o==='today'?t:o==='tom'?addDays(t,1):o==='d2'?addDays(t,2):o==='wk'?addDays(e.event_date&&e.event_date>t?e.event_date:t,7):null;
+    m.remove();moveTask(e,d);};});
+  $('#pok',m).onclick=function(){var d=$('#pdate',m).value;if(!d)return;m.remove();moveTask(e,d);};
+}
+function drawTodoCard(){var el=$('#todocard');if(!el)return;var g=taskGroups(),top=g.od.concat(g.td).slice(0,4);
+  el.innerHTML='<div class="th"><b>📝 செய்ய வேண்டியவை</b><button class="calbig" id="tall">எல்லாம் பார் ›</button></div>'+
+   '<div class="tcnt">'+(g.od.length?'<span class="od">⚠ தாமதம் '+g.od.length+'</span>':'')+'<span class="td">இன்று '+g.td.length+'</span><span>வரவிருப்பவை '+g.up.length+'</span><span>நாள் இல்லை '+g.nd.length+'</span></div>'+
+   (top.length?top.map(taskRow).join(''):'<div class="muted" style="padding:6px 0">இன்றைக்குப் பணி இல்லை.</div>')+
+   '<div class="tadd" style="margin-top:8px"><input class="f" id="tq" placeholder="புதிய பணி எழுதுக… (எ.கா. அடங்கல் சரிபார்)"><button class="btn pri" id="tqa" style="flex:none">சேர்</button></div>';
+  bindTasks(el);
+  $('#tall').onclick=function(){go('todo');};
+  var add=function(){var v=$('#tq').value.trim();if(!v){go('todo');return;}quickAdd(v,todayStr(),null).then(function(){var q=$('#tq');if(q)q.value='';});};
+  $('#tqa').onclick=add;$('#tq').onkeydown=function(ev){if(ev.key==='Enter')add();};
+}
+function quickAdd(title,date,time,note){
+  return sb.from('calendar_events').insert({kind:'பணி',title:title,event_date:date||null,event_time:date?(time||null):null,note:note||null,remind_minutes:date&&time?0:null,owner_id:user.id,owner_name:profile.full_name})
+   .then(function(r){if(r.error)throw r.error;if(date&&time)askNotifPerm();toast('பணி சேர்க்கப்பட்டது'+(date?' · '+dayLabel(date):' · நாள் இல்லை'));return loadEvents();}).catch(function(x){toast(errMsg(x));});}
+function renderTodo(){
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>📝 செய்ய வேண்டியவை</h1></header><div class="pad">'+
+  '<div class="card"><div class="tadd"><input class="f" id="ta" placeholder="பணியை எழுதுக…"><button class="btn pri" id="tas" style="flex:none">சேர்</button></div>'+
+  '<div class="tchips" id="tdc"><button class="chip sel" data-d="today">இன்று</button><button class="chip" data-d="tom">நாளை</button><button class="chip" data-d="none">📌 நாள் இல்லை</button><button class="chip" data-d="pick">📆 தேதி</button></div>'+
+  '<div class="g2" id="tdx" style="margin-top:8px"><div id="tdpw" style="display:none"><input class="f" type="date" id="tdp" value="'+todayStr()+'"></div><div id="ttw"><input class="f" type="time" id="ttm" aria-label="நேரம் (விருப்பம்)"></div></div>'+
+  '<input class="f" id="tnote" placeholder="குறிப்பு (விருப்பம்)" style="margin-top:8px">'+
+  '<p class="muted" style="margin:6px 0 0;font-size:12px">நேரம் கொடுத்தால் அந்த நேரத்தில் நினைவூட்டல் வரும். யாருடன், மனு இணைப்பு போன்ற விவரங்களுக்கு <a href="#event-new?k=task" id="tfull" style="color:var(--p)">விரிவான படிவம்</a>.</p></div>'+
+  '<div id="tlist"></div></div></div>';
+  $('#bk').onclick=function(){goBack();};
+  var dsel='today';
+  Array.prototype.forEach.call(document.querySelectorAll('#tdc .chip'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#tdc .chip'),function(x){x.classList.remove('sel');});b.classList.add('sel');dsel=b.dataset.d;$('#tdpw').style.display=dsel==='pick'?'':'none';$('#ttw').style.display=dsel==='none'?'none':'';};});
+  var add=function(){var v=$('#ta').value.trim();if(!v){$('#ta').focus();return;}var t=todayStr();var d=dsel==='today'?t:dsel==='tom'?addDays(t,1):dsel==='pick'?($('#tdp').value||t):null;
+    quickAdd(v,d,d?($('#ttm').value||null):null,$('#tnote').value.trim()).then(function(){$('#ta').value='';$('#tnote').value='';$('#ttm').value='';});};
+  $('#tas').onclick=add;$('#ta').onkeydown=function(ev){if(ev.key==='Enter')add();};
+  var showDone=false;
+  var draw=function(){var el=$('#tlist');if(!el)return;var g=taskGroups();
+    var sec=function(cls,title,arr,empty){return '<div class="card tsec '+cls+'"><h3><span>'+title+'</span><span class="muted" style="font-size:12px">'+arr.length+'</span></h3>'+(arr.length?arr.map(taskRow).join(''):'<div class="muted" style="font-size:13px">'+empty+'</div>')+'</div>';};
+    var h='';
+    if(g.od.length)h+=sec('od','⚠ தாமதமானவை',g.od,'');
+    h+=sec('td','📅 இன்று',g.td,'இன்றைக்குப் பணி இல்லை');
+    h+=sec('up','🗓 வரவிருப்பவை',g.up,'வரவிருக்கும் பணி இல்லை');
+    h+=sec('nd','📌 நாள் குறிப்பிடாதவை',g.nd,'இல்லை — நாள் தெரியாத பணிகளை இங்கே வைக்கலாம்');
+    h+='<div class="card tsec dn"><h3><span>✅ முடிந்தவை</span><button class="calbig" id="tdn">'+(showDone?'மறை':'காட்டு ('+g.dn.length+')')+'</button></h3>'+(showDone?(g.dn.slice(0,30).map(taskRow).join('')||'<div class="muted">இல்லை</div>'):'')+'</div>';
+    el.innerHTML=h;bindTasks(el);$('#tdn').onclick=function(){showDone=!showDone;draw();};};
+  window.__todoRefresh=function(){if(location.hash==='#todo')draw();else window.__todoRefresh=null;};
+  draw();loadEvents();
+}
 /* ---------- village info ---------- */
 function villageModal(v){var d=VINFO[v];if(!d)return;
   modal('<div class="sheet"><h3>📍 '+esc(v)+'</h3><div class="sub">'+esc(d.en)+'</div><dl class="vfact">'+d.facts.map(function(f){return '<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>';}).join('')+'</dl>'+
   '<div class="vsec"><h4>📜 வரலாறு</h4>'+d.hist.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'+
   '<div class="vsec"><h4>⭐ சிறப்பம்சங்கள்</h4><ul>'+d.spec.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul></div>'+
   '<div class="disc">பொது வரலாற்று மூலங்கள், இணையத் தகவல்களிலிருந்து தொகுக்கப்பட்டது.</div><button class="btn blk" style="margin-top:12px" onclick="this.closest(\'.modal-bg\').remove()">மூடு</button></div>');}
+function appsIcon(c){return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-0.18em" fill="none" stroke="'+(c||'#fff')+'" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>';}
+function toolsSheet(){
+  var m=modal('<div class="sheet"><h3>'+appsIcon('#0f6b2b')+' கருவிகள்</h3><div class="tgrid"><button class="tbox" data-tl="calc"><i>'+calcIcon(true)+'</i>கால்குலேட்டர்</button><button class="tbox" data-tl="land"><i>📐</i>நில அளவை மாற்றி</button><button class="tbox" data-tl="comp"><i>🧭</i>திசைகாட்டி</button></div><button class="btn blk" style="margin-top:14px" data-tl="x">மூடு</button></div>');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-tl]'),function(b){b.onclick=function(){var t=b.dataset.tl;m.remove();if(t==='calc')calcModal();if(t==='land')landModal();if(t==='comp')compassModal();};});
+}
 /* ---------- calculator ---------- */
 function calcModal(){
   var m=modal('<div class="sheet"><h3>'+calcIcon(true)+' கால்குலேட்டர்</h3><div class="cdisp"><small id="cx"></small><b id="cv">0</b></div><div class="calc">'+
@@ -932,8 +1064,8 @@ function compassModal(){
 /* ---------- VAO accounts ---------- */
 function acctByCode(c){for(var i=0;i<ACCTS.length;i++)if(ACCTS[i][0]===c)return ACCTS[i];return null;}
 function renderAccounts(){
-  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>கிராம நிர்வாக அலுவலர் கணக்குகள்</h1></header><div class="pad">'+
-  '<p class="muted" style="margin-top:0">VAO பராமரிக்கும் 24 வகை கிராமக் கணக்குகள். ஒன்றைத் தொட்டால் அதன் விளக்கமும், நீங்கள் சேமித்த அந்தக் கணக்கின் கோப்புகளும் தெரியும்.</p>'+
+  app.innerHTML='<div class="wrap"><header class="top"><button class="ib" id="bk" aria-label="பின்செல்">←</button><h1>📒 கிராமக் கணக்குகள்</h1></header><div class="pad">'+
+  '<p class="muted" style="margin-top:0">கிராம நிர்வாக அலுவலர் பராமரிக்கும் 24 வகை கிராமக் கணக்குகள். ஒன்றைத் தொட்டால் அதன் விளக்கமும், நீங்கள் சேமித்த அந்தக் கணக்கின் கோப்புகளும் தெரியும்.</p>'+
   '<div class="search"><span aria-hidden="true">🔍</span><input id="aq" type="search" placeholder="கணக்கு எண் / பெயர் (எ.கா. சிட்டா, அடங்கல்)"></div><div id="alst"></div></div></div>';
   $('#bk').onclick=function(){goBack();};
   var draw=function(){var q=($('#aq').value||'').trim().toLowerCase();
@@ -1057,11 +1189,11 @@ function moveModal(kind,o){
     pr.then(function(r){if(r&&r.error)throw r.error;m.remove();toast('நகர்த்தப்பட்டது');loadDocs();}).catch(function(e){$('#mverr',m).textContent=errMsg(e);});};
 }
 function docUploadModal(after){
-  var m=modal('<h3>கோப்பு பதிவேற்று</h3><p class="muted" style="margin:0 0 6px">சேமிக்கும் இடம்: 📁 '+esc(['என் கோப்புகள்'].concat(fldPath(curFolder).map(function(x){return x.name;})).join(' › '))+'</p><label class="drop" for="dfile" style="margin-top:8px">📎 கோப்புகள் / புகைப்படங்கள் சேர் (பல)<input type="file" id="dfile" multiple style="display:none"></label><div class="dhint">பல கோப்புகள்: தேர்வுத் திரையில் ஒன்றை நீண்ட நேரம் அழுத்தி மற்றவற்றைத் தொடவும்; அல்லது மீண்டும் மீண்டும் சேர்க்கலாம்.</div><div id="dfn" style="margin-top:4px"></div>'+
+  var m=modal('<h3>கோப்பு பதிவேற்று</h3><p class="muted" style="margin:0 0 6px">சேமிக்கும் இடம்: 📁 '+esc(['என் கோப்புகள்'].concat(fldPath(curFolder).map(function(x){return x.name;})).join(' › '))+'</p><div class="pickrow" style="margin-top:8px"><label class="drop" for="dfile">📎 கோப்புகள் சேர் (பல)<input type="file" id="dfile" multiple style="display:none"></label><label class="drop cam" for="dcam">📷 புகைப்படம் எடு<input type="file" id="dcam" accept="image/*" capture="environment" style="display:none"></label></div><div class="dhint">பல கோப்புகள்: தேர்வுத் திரையில் ஒன்றை நீண்ட நேரம் அழுத்தி மற்றவற்றைத் தொடவும்; அல்லது மீண்டும் மீண்டும் சேர்க்கலாம்.</div><div id="dfn" style="margin-top:4px"></div>'+
   '<div id="dtw"><label class="l">பெயர்</label><input class="f" id="dtitle"></div>'+
   '<label class="l">குறிப்பு (விருப்பம்)</label><input class="f" id="dnote">'+
   '<div class="err" id="derr"></div><div class="acts" style="margin-top:14px"><button class="btn" id="dc">ரத்து</button><button class="btn pri" id="ds">சேமி</button></div>');
-  var fi=$('#dfile',m),sel=[];pickList(fi,$('#dfn',m),sel,function(){$('#dtw',m).style.display=sel.length>1?'none':'';if(sel.length===1&&!$('#dtitle',m).value)$('#dtitle',m).value=sel[0].name.replace(/\.[^.]+$/,'');$('#derr',m).textContent='';});
+  var fi=$('#dfile',m),sel=[];pickList(fi,$('#dfn',m),sel,function(){$('#dtw',m).style.display=sel.length>1?'none':'';if(sel.length===1&&!$('#dtitle',m).value)$('#dtitle',m).value=sel[0].name.replace(/\.[^.]+$/,'');$('#derr',m).textContent='';},$('#dcam',m));
   $('#dc',m).onclick=function(){m.remove();};
   $('#ds',m).onclick=function(){var fs=sel.slice();if(!fs.length){$('#derr',m).textContent='கோப்பைத் தேர்வு செய்யவும்';return;}
     var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>';
