@@ -15,9 +15,9 @@
 <style>
 :root{--p:#1f8f3a;--p2:#d6efd9;--n:#0b2d6b;--bg:#f4f5f3;--card:#fff;--t:#1d1d1b;--t2:#5f5e5a;--t3:#8a8984;--bd:#dedcd5;--warn:#8a5a00;--warnbg:#fff6d6;--red:#a32d2d;--redbg:#fbe7e7;--ok:#2f6b12;--okbg:#e6f2da;--r:10px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--t);font-family:"Noto Sans Tamil","Latha",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5}
+html,body{overflow-x:hidden;margin:0;background:var(--bg);color:var(--t);font-family:"Noto Sans Tamil","Latha",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+.wrap{max-width:560px;margin:0 auto;overflow-x:hidden;min-height:100vh;padding-bottom:96px}
 header.top{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#3fb34f,#0f6b2b);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
 header.top h1{font-size:17px;font-weight:600;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top small{display:block;font-size:12px;opacity:.85;font-weight:400}
@@ -137,8 +137,8 @@ header.top.hometop{display:block}.hrow{display:flex;align-items:center;gap:10px}
 .vfact{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;background:var(--bg);border-radius:10px;padding:8px 10px}.vfact dt{color:var(--t2)}.vfact dd{margin:0}
 .disc{font-size:12px;color:var(--t3);margin-top:12px}
 .calc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.calc button{height:58px;border-radius:16px;border:0;background:#f3f5f3;color:var(--n);font-family:inherit;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #dfe3df;font-variant-numeric:tabular-nums}.calc button:active{transform:translateY(2px);box-shadow:none}.calc .op{background:#dff1e2;color:#0f6b2b;font-size:27px}.calc .eq{background:linear-gradient(135deg,#3fb34f,#0f6b2b);color:#fff;font-size:28px;box-shadow:0 2px 0 #0b5422}.calc .cl{background:#fdecec;color:var(--red);box-shadow:0 2px 0 #f3d2d2}
-.htools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.htools.t3{grid-template-columns:repeat(3,1fr)}
-.htool{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:4px;cursor:pointer;text-align:center}.htool i{font-style:normal;font-size:26px;line-height:1}.htool:active{background:rgba(255,255,255,.28)}
+.htools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.htools.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.htool{aspect-ratio:1/1;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:10.5px;font-weight:700;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px;cursor:pointer;text-align:center;min-width:0;overflow:hidden;overflow-wrap:anywhere}.htool i{font-style:normal;font-size:26px;line-height:1}.htool:active{background:rgba(255,255,255,.28)}
 .cdisp{background:linear-gradient(135deg,#123d8a,#0b2d6b);color:#fff;border-radius:18px;padding:14px 18px 12px;text-align:right;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}.cdisp small{display:block;color:#f6d872;min-height:20px;font-size:15px;font-weight:700;word-break:break-all}.cdisp b{display:block;font-size:42px;font-weight:900;letter-spacing:.5px;word-break:break-all;font-variant-numeric:tabular-nums}
 .lu{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-top:10px}.lu .r{display:flex;justify-content:space-between;padding:7px 10px;border-radius:9px;background:var(--bg);font-size:14px}.lu .r b{color:var(--n)}
 .comp{position:relative;width:240px;height:240px;margin:10px auto}.comp .dial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 55%,#f3faf4 56%);border:6px solid #e0b545;transition:transform .15s linear}
@@ -148,6 +148,8 @@ header.top.hometop{display:block}.hrow{display:flex;align-items:center;gap:10px}
 .comp .hub{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#e0b545;border:3px solid #fff}
 .acc{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:#fff;margin-bottom:8px;cursor:pointer}.acc .no{flex:none;min-width:40px;height:40px;border-radius:10px;background:var(--p2);color:var(--n);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;padding:0 4px}.acc .m{flex:1;min-width:0}.acc .m b{color:var(--n);display:block}.acc .m small{color:var(--t2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gonote{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:10px}
+.pk{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;margin-top:6px;font-size:13px}.pk .pkn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk small{color:var(--t3)}.pk button{border:0;background:#fdecec;color:var(--red);border-radius:8px;width:28px;height:28px;font-weight:800;cursor:pointer}
+.dhint{font-size:12px;color:var(--t2);margin-top:6px}
 </style>
 </head>
 <body>
@@ -222,6 +224,16 @@ var SPATH='M48.30392156862745 55.5C55.780392156862746 55.5 60.237908496732025 52
 var LG='<defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb34f"/><stop offset=".55" stop-color="#1f8f3a"/><stop offset="1" stop-color="#0f6b2b"/></linearGradient><linearGradient id="lgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".5" stop-color="#f6d872"/><stop offset="1" stop-color="#e0b545"/></linearGradient></defs>';
 function logoSvg(){return '<svg viewBox="0 0 96 96" role="img" aria-label="Smart VAO">'+LG+'<rect width="96" height="96" rx="22" fill="url(#lgg)"/><path d="M0 22a22 22 0 0 1 22-22h52a22 22 0 0 1 22 22v18H0z" fill="#fff" fill-opacity=".10"/><circle cx="48" cy="40" r="25" fill="none" stroke="url(#lgd)" stroke-width="4"/><path d="'+SPATH+'" fill="#fff"/><text x="48" y="83" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff" font-family="Roboto,Arial Black,sans-serif" letter-spacing="1">SMART VAO</text></svg>';}
 function miniLogo(){return '<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="mgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".5" stop-color="#f6d872"/><stop offset="1" stop-color="#e0b545"/></linearGradient></defs><circle cx="48" cy="48" r="42" fill="none" stroke="url(#mgd)" stroke-width="7"/><g transform="translate(48 48) scale(1.62) translate(-48 -40)"><path d="'+SPATH+'" fill="#fff"/></g></svg>';}
+function calcIcon(dark){var b=dark?'#0b2d6b':'#fff',sc=dark?'#dff1e2':'#0f6b2b',k=dark?'#f6d872':'#e0b545';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1em;height:1em;vertical-align:-0.15em"><rect x="4" y="1.5" width="16" height="21" rx="3.2" fill="'+b+'"/><rect x="6.4" y="4" width="11.2" height="4.6" rx="1.2" fill="'+sc+'"/>'+
+  [[7,11],[10.6,11],[14.2,11],[7,14.6],[10.6,14.6],[7,18.2],[10.6,18.2]].map(function(p){return '<rect x="'+p[0]+'" y="'+p[1]+'" width="2.8" height="2.6" rx=".8" fill="'+k+'"/>';}).join('')+
+  '<rect x="14.2" y="14.6" width="2.8" height="6.2" rx=".9" fill="'+(dark?'#3fb34f':'#3fb34f')+'"/></svg>';}
+function pickList(input,listEl,arr,after){
+  var draw=function(){listEl.innerHTML=arr.length?arr.map(function(f,i){return '<div class="pk"><span>'+(/^image\//.test(f.type)?'🖼':/pdf$/.test(f.type)?'📄':'📎')+'</span><span class="pkn">'+esc(f.name)+'</span><small>'+fsize(f.size)+'</small><button type="button" data-rm="'+i+'" aria-label="நீக்கு">✕</button></div>';}).join('')+'<div class="muted" style="font-size:12px">'+arr.length+' கோப்பு · மேலும் சேர்க்க மீண்டும் தொடவும்</div>':'';
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-rm]'),function(b){b.onclick=function(){arr.splice(+b.dataset.rm,1);draw();if(after)after();};});};
+  input.onchange=function(){Array.prototype.forEach.call(input.files,function(f){if(!arr.some(function(x){return x.name===f.name&&x.size===f.size;}))arr.push(f);});input.value='';draw();if(after)after();};
+  draw();
+}
 function brandHtml(sub){return '<div class="brand"><div class="logo">'+logoSvg()+'</div><h2><span style="color:var(--n)">Smart</span> <span style="color:var(--p)">VAO</span></h2><p class="tag">WORK MANAGEMENT</p>'+(sub?'<p class="muted" style="margin-top:10px">'+sub+'</p>':'')+'</div>';}
 function isVaoUser(){return !!(profile&&profile.role==='VAO');}
 function pno(p){return p&&p.petition_no?p.petition_no+'/'+p.petition_year+(p.petition_vcode?'/'+p.petition_vcode:''):'#'+(p?p.id:'');}
@@ -408,7 +420,7 @@ function renderHome(){
   var greet=profile?esc(profile.full_name)+' <small>'+esc(profile.role)+'</small>':'';
   app.innerHTML='<div class="wrap"><header class="top hometop"><div class="hrow"><span class="hlogo">'+miniLogo()+'</span><h1>வணக்கம், '+greet+'</h1><button class="ib" id="ref" aria-label="புதுப்பி">⟳</button><button class="ib" id="mnu" aria-label="மெனு">⋮</button></div><div class="clockrow"><span class="clk" id="clk"></span><span class="cdate" id="cdate"></span></div>'+
   '<div class="hchips">'+VILLAGES.map(function(v,i){return '<button class="hchip vil" data-vil="'+i+'">📍 '+esc(v)+'</button>';}).join('')+'</div>'+
-  '<div class="htools'+(isVaoUser()?'':' t3')+'"><button class="htool" data-tool="calc"><i>🧮</i>கால்குலேட்டர்</button><button class="htool" data-tool="land"><i>📐</i>நில அளவை<br>மாற்றி</button><button class="htool" data-tool="comp"><i>🧭</i>திசைகாட்டி</button>'+(isVaoUser()?'<button class="htool" data-tool="acc"><i>📒</i>VAO<br>கணக்குகள்</button>':'')+'</div></header>'+
+  '<div class="htools'+(isVaoUser()?'':' t3')+'"><button class="htool" data-tool="calc"><i>'+calcIcon()+'</i>கால்குலேட்டர்</button><button class="htool" data-tool="land"><i>📐</i>நில அளவை<br>மாற்றி</button><button class="htool" data-tool="comp"><i>🧭</i>திசைகாட்டி</button>'+(isVaoUser()?'<button class="htool" data-tool="acc"><i>📒</i>VAO<br>கணக்குகள்</button>':'')+'</div></header>'+
   '<div class="pad"><div id="rembox"></div><div class="card calcard" id="cal"></div>'+(isVaoUser()?'<button class="doctile" id="docs">🗂<span><b>என் கோப்புகள்</b><small id="doccount">கோப்புச் சேமிப்பு இடம்</small></span><span class="arrow">›</span></button>':'')+'<div class="stats">'+
   '<button class="stat'+(filter==='pending'?' sel':'')+'" data-f="pending"><span>நிலுவையில்</span><b>'+c.pending+'</b></button>'+
   '<button class="stat s-warn'+(filter==='today'?' sel':'')+'" data-f="today"><span>இன்று முடிக்க</span><b>'+c.today+'</b></button>'+
@@ -487,14 +499,14 @@ function renderForm(id){
   '<div class="g2"><div><label class="l">மனு அளிக்கப்பட்ட தேதி</label><input class="f" id="f_sub" type="date" value="'+esc(v.submitted_date)+'"></div><div><label class="l">நம்மிடம் மனு வந்த தேதி <span class="req">*</span></label><input class="f" id="f_recv" type="date" value="'+esc(v.received_date)+'"></div></div>'+
   '<label class="l">முடிக்க வேண்டிய தேதி (விருப்பம்)</label><input class="f" id="f_due" type="date" value="'+esc(v.due_date)+'">'+
   (p?'':'<label class="l">பதிவு செய்தவர்</label><div class="f" style="display:flex;align-items:center;background:var(--bg)">👤 '+esc(profile.role)+' — '+esc(profile.full_name)+'</div>'+
-  '<label class="l">மனு நகல் / புகைப்படம் (விருப்பம்)</label><label class="drop" for="f_files">📎 கோப்பு / புகைப்படம் இணைக்க<input type="file" id="f_files" multiple accept="image/*,application/pdf" style="display:none"></label><div id="fsel" class="muted" style="margin-top:6px"></div>')+
+  '<label class="l">மனு நகல் / புகைப்படம் (விருப்பம்)</label><label class="drop" for="f_files">📎 கோப்புகள் / புகைப்படங்கள் இணைக்க (பல)<input type="file" id="f_files" multiple accept="image/*,application/pdf" style="display:none"></label><div id="fsel" class="muted" style="margin-top:6px"></div>')+
   '<div class="err" id="ferr"></div><button class="btn pri blk" id="fsave" style="margin-top:16px">'+(p?'மாற்றங்களைச் சேமி':'சேமி')+'</button></div></div></div>';
   $('#bk').onclick=function(){goBack();};
   $('#f_type').onchange=function(){$('#otherWrap').style.display=this.value==='மற்றவை'?'block':'none';};
   Array.prototype.forEach.call(document.querySelectorAll('#f_vil .segb'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#f_vil .segb'),function(x){x.classList.remove('on');});b.classList.add('on');$('#ferr').textContent='';};});
   $('#f_src').onchange=function(){var sd=SRC_DETAIL.indexOf(this.value)>=0;$('#srcWrap').style.display=sd?'block':'none';$('#srcLbl').textContent=this.value;$('#ferr').textContent='';};
   $('#f_phone').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,10);};
-  var fi=$('#f_files');if(fi)fi.onchange=function(){$('#fsel').textContent=fi.files.length?fi.files.length+' கோப்பு தேர்வு செய்யப்பட்டது':'';};
+  var fi=$('#f_files'),pend=[];if(fi)pickList(fi,$('#fsel'),pend);
   Array.prototype.forEach.call(document.querySelectorAll('.f'),function(x){x.addEventListener('input',function(){$('#ferr').textContent='';});});
   $('#fsave').onclick=function(){
     var d={
@@ -517,7 +529,7 @@ function renderForm(id){
     else if(d.due_date&&d.due_date<d.received_date)e='முடிக்க வேண்டிய தேதி, வந்த தேதிக்கு முன் இருக்கக் கூடாது';
     if(e){$('#ferr').textContent=e;return;}
     var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span> சேமிக்கிறது…';
-    var files=fi?Array.prototype.slice.call(fi.files):[];
+    var files=pend.slice();
     var pr;
     if(p){
       d.updated_at=new Date().toISOString();
@@ -678,7 +690,7 @@ function renderDetail(id){
   (s==='done'?'':'<div style="display:flex;gap:8px;margin-top:8px"><textarea class="f" id="nt" placeholder="'+(isVao?'இன்று செய்த பணி பற்றிய குறிப்பு…':'VAO-க்கான குறிப்பு…')+'" style="min-height:46px"></textarea><button class="btn pri" id="nadd" style="flex:none">சேர்</button></div><div class="err" id="nerr"></div>')+'</div>'+
   (isVao?'':(s==='done'?'':'<button class="btn blk" id="sendrem" style="margin-bottom:12px;color:#8a5a00;border-color:#e0a935;background:#fff7e6">🔔 VAO-க்கு நினைவூட்டல் அனுப்பு</button>'))+
   '<button class="btn blk" id="addev" style="margin-bottom:12px;color:var(--p);border-color:var(--p)">📅 இந்த மனுவுக்கு சந்திப்பு / பணி சேர்</button><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="sec" style="margin:0">கோப்புகள்</h2><button class="btn sm" id="zipall" style="display:none">⬇ அனைத்தும் (ZIP)</button></div><div class="files" id="files" style="margin-top:10px"><span class="spin" style="color:var(--t3)"></span></div>'+
-  '<label class="drop" style="margin-top:10px" for="up">⬆ கோப்பு / புகைப்படம் பதிவேற்று<input type="file" id="up" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none"></label><div id="upst" class="muted" style="margin-top:6px"></div></div>'+
+  '<label class="drop" style="margin-top:10px" for="up">⬆ கோப்பு / புகைப்படம் பதிவேற்று<input type="file" id="up" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" style="display:none"></label><div class="dhint">பல கோப்புகளை ஒரே நேரத்தில் தேர்வு செய்யலாம் (நீண்ட நேரம் அழுத்தித் தேர்வு செய்யவும்).</div><div id="upst" class="muted" style="margin-top:6px"></div></div>'+
   '</div></div>';
   $('#bk').onclick=function(){goBack();};
   var edt=$('#edt');if(edt)edt.onclick=function(){go('edit/'+p.id);};
@@ -877,7 +889,7 @@ function villageModal(v){var d=VINFO[v];if(!d)return;
   '<div class="disc">பொது வரலாற்று மூலங்கள், இணையத் தகவல்களிலிருந்து தொகுக்கப்பட்டது.</div><button class="btn blk" style="margin-top:12px" onclick="this.closest(\'.modal-bg\').remove()">மூடு</button></div>');}
 /* ---------- calculator ---------- */
 function calcModal(){
-  var m=modal('<div class="sheet"><h3>🧮 கால்குலேட்டர்</h3><div class="cdisp"><small id="cx"></small><b id="cv">0</b></div><div class="calc">'+
+  var m=modal('<div class="sheet"><h3>'+calcIcon(true)+' கால்குலேட்டர்</h3><div class="cdisp"><small id="cx"></small><b id="cv">0</b></div><div class="calc">'+
     [['C','cl'],['⌫','cl'],['%','op'],['÷','op'],['7'],['8'],['9'],['×','op'],['4'],['5'],['6'],['−','op'],['1'],['2'],['3'],['+','op'],['00'],['0'],['.'],['=','eq']].map(function(k){return '<button class="'+(k[1]||'')+'" data-k="'+k[0]+'">'+k[0]+'</button>';}).join('')+'</div><button class="btn blk" style="margin-top:12px" data-k="x">மூடு</button></div>');
   var ex='',last='';
   var show=function(){$('#cx',m).textContent=last;$('#cv',m).textContent=ex||'0';};
@@ -1045,13 +1057,13 @@ function moveModal(kind,o){
     pr.then(function(r){if(r&&r.error)throw r.error;m.remove();toast('நகர்த்தப்பட்டது');loadDocs();}).catch(function(e){$('#mverr',m).textContent=errMsg(e);});};
 }
 function docUploadModal(after){
-  var m=modal('<h3>கோப்பு பதிவேற்று</h3><p class="muted" style="margin:0 0 6px">சேமிக்கும் இடம்: 📁 '+esc(['என் கோப்புகள்'].concat(fldPath(curFolder).map(function(x){return x.name;})).join(' › '))+'</p><label class="drop" for="dfile" style="margin-top:8px">📎 கோப்பு / புகைப்படம் தேர்வு செய் (பல கோப்புகள் தேர்வு செய்யலாம்)<input type="file" id="dfile" multiple style="display:none"></label><div id="dfn" class="muted" style="margin-top:6px"></div>'+
+  var m=modal('<h3>கோப்பு பதிவேற்று</h3><p class="muted" style="margin:0 0 6px">சேமிக்கும் இடம்: 📁 '+esc(['என் கோப்புகள்'].concat(fldPath(curFolder).map(function(x){return x.name;})).join(' › '))+'</p><label class="drop" for="dfile" style="margin-top:8px">📎 கோப்புகள் / புகைப்படங்கள் சேர் (பல)<input type="file" id="dfile" multiple style="display:none"></label><div class="dhint">பல கோப்புகள்: தேர்வுத் திரையில் ஒன்றை நீண்ட நேரம் அழுத்தி மற்றவற்றைத் தொடவும்; அல்லது மீண்டும் மீண்டும் சேர்க்கலாம்.</div><div id="dfn" style="margin-top:4px"></div>'+
   '<div id="dtw"><label class="l">பெயர்</label><input class="f" id="dtitle"></div>'+
   '<label class="l">குறிப்பு (விருப்பம்)</label><input class="f" id="dnote">'+
   '<div class="err" id="derr"></div><div class="acts" style="margin-top:14px"><button class="btn" id="dc">ரத்து</button><button class="btn pri" id="ds">சேமி</button></div>');
-  var fi=$('#dfile',m);fi.onchange=function(){var fs=fi.files;$('#dfn',m).textContent=fs.length>1?fs.length+' கோப்புகள் தேர்வு செய்யப்பட்டன':(fs[0]?fs[0].name+' · '+fsize(fs[0].size):'');$('#dtw',m).style.display=fs.length>1?'none':'';if(fs.length===1&&!$('#dtitle',m).value)$('#dtitle',m).value=fs[0].name.replace(/\.[^.]+$/,'');$('#derr',m).textContent='';};
+  var fi=$('#dfile',m),sel=[];pickList(fi,$('#dfn',m),sel,function(){$('#dtw',m).style.display=sel.length>1?'none':'';if(sel.length===1&&!$('#dtitle',m).value)$('#dtitle',m).value=sel[0].name.replace(/\.[^.]+$/,'');$('#derr',m).textContent='';});
   $('#dc',m).onclick=function(){m.remove();};
-  $('#ds',m).onclick=function(){var fs=Array.prototype.slice.call(fi.files);if(!fs.length){$('#derr',m).textContent='கோப்பைத் தேர்வு செய்யவும்';return;}
+  $('#ds',m).onclick=function(){var fs=sel.slice();if(!fs.length){$('#derr',m).textContent='கோப்பைத் தேர்வு செய்யவும்';return;}
     var b=this;b.disabled=true;b.innerHTML='<span class="spin"></span>';
     var note=$('#dnote',m).value.trim()||null,single=fs.length===1,title1=$('#dtitle',m).value.trim(),fails=0,chain=Promise.resolve();upStat={o:0,n:0};
     fs.forEach(function(f,i){chain=chain.then(function(){b.innerHTML='<span class="spin"></span> '+(i+1)+'/'+fs.length;return compressImage(f).then(function(cf){upStat.o+=f.size;upStat.n+=cf.size;var ext=(cf.name.match(/\.([a-z0-9]{1,5})$/i)||[,'bin'])[1].toLowerCase();var path=user.id+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
